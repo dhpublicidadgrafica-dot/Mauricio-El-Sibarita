@@ -1,0 +1,74 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
+import { EditorialImage } from './EditorialImage';
+
+export function Hero() {
+  return (
+    <section
+      aria-label="Presentación principal de Mauricio el Sibarita"
+      className="relative min-h-screen w-full flex items-center bg-black text-white overflow-hidden"
+    >
+      {/* Fotografía cinematográfica de fondo */}
+      <div className="absolute inset-0">
+        <EditorialImage
+          src={siteConfig.images.hero}
+          alt="Copa de cristal con vino tinto en bodega de piedra iluminada con luz cálida"
+          priority
+          className="w-full h-full object-cover object-center scale-[1.02]"
+        />
+        {/* Scrim medido para contraste WCAG AA superior a 4.5:1 */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/55"
+        />
+      </div>
+
+      {/* Contenido editorial principal */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 md:pt-32 md:pb-24">
+        <div className="max-w-3xl">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] tracking-tight text-white mb-6"
+          >
+            “{siteConfig.brand.heroQuote}”
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="font-sans text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl mb-10"
+          >
+            {siteConfig.brand.heroSubcopy}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+          >
+            <Link
+              to="/servicios"
+              className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>DESCUBRE MIS SERVICIOS</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+
+            <Link
+              to="/nosotros"
+              className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-transparent hover:bg-white hover:text-black text-white border border-white/45 hover:border-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
+            >
+              CONOCE MI HISTORIA
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

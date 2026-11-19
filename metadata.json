@@ -1,0 +1,6 @@
+{
+  "name": "MAURICIO EL SIBARITA",
+  "description": "Sitio web corporativo de MAURICIO EL SIBARITA: cultura del vino, consultoría profesional, formación, catas privadas, turismo enológico y servicio del vino.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
