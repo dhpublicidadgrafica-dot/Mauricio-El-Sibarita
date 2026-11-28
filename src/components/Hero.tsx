@@ -41,7 +41,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="font-sans text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl mb-10"
+            className="font-sans text-base sm:text-lg text-white/85 leading-relaxed text-justify max-w-2xl mb-10"
           >
             {siteConfig.brand.heroSubcopy}
           </motion.p>
@@ -54,7 +54,7 @@ export function Hero() {
           >
             <Link
               to="/servicios"
-              className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>DESCUBRE MIS SERVICIOS</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -62,7 +62,7 @@ export function Hero() {
 
             <Link
               to="/nosotros"
-              className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-transparent hover:bg-white hover:text-black text-white border border-white/45 hover:border-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
+              className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 rounded-lg bg-transparent hover:bg-white hover:text-black text-white border border-white/45 hover:border-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
             >
               CONOCE MI HISTORIA
             </Link>

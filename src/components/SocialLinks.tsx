@@ -52,7 +52,7 @@ export function SocialLinks({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${profile.label} oficial de ${siteConfig.brand.shortName}`}
-                className={`inline-flex items-center justify-center gap-2 min-h-[40px] ${
+                className={`inline-flex items-center justify-center gap-2 min-h-[40px] rounded-lg ${
                   showLabels ? 'px-4 py-2' : 'w-10 h-10'
                 } border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${baseColor}`}
               >
@@ -73,7 +73,7 @@ export function SocialLinks({
               onClick={() => handleUnconfiguredClick(profile)}
               aria-label={`${profile.label} (configurable)`}
               title={`${profile.label}: ${profile.handlePlaceholder}`}
-              className={`inline-flex items-center justify-center gap-2 min-h-[40px] cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[40px] rounded-lg cursor-pointer ${
                 showLabels ? 'px-4 py-2' : 'w-10 h-10'
               } border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${baseColor}`}
             >

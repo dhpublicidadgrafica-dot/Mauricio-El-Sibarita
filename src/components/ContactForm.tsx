@@ -488,7 +488,7 @@ export function ContactForm({ initialServiceSlug = '' }: ContactFormProps) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 bg-[#C2363C] hover:bg-[#A12A2F] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           <Send className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           <span>{status === 'submitting' ? 'ENVIANDO...' : 'ENVIAR MENSAJE'}</span>

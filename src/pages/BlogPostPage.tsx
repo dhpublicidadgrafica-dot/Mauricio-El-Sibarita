@@ -57,15 +57,15 @@ export function BlogPostPage() {
     return (
       <section className="bg-black text-white min-h-[75vh] flex items-center justify-center pt-28 pb-20">
         <div className="max-w-xl mx-auto px-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-4">
+          <p className="text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-4">
             Publicación no disponible
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl mb-5">
-            Este artículo no se encuentra disponible.
+            Este artículo no se encuentra disponible
           </h1>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 min-h-[44px] px-7 py-3 bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.18em]"
+            className="inline-flex items-center gap-2 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>VOLVER AL BLOG</span>
@@ -113,7 +113,7 @@ export function BlogPostPage() {
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/70 hover:text-white mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 text-[#C2363C]" aria-hidden="true" />
-            <span>Volver a El Universo del Vino</span>
+            <span>Volver a El Mundo del Vino</span>
           </Link>
 
           <TextReveal
@@ -121,7 +121,7 @@ export function BlogPostPage() {
             delay={0.05}
             className="flex flex-wrap items-center gap-3 text-xs text-white/70 mb-4"
           >
-            <span className="font-semibold uppercase tracking-[0.16em] text-[#C2363C]">
+            <span className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#DF454C]">
               {article.category}
             </span>
             <span aria-hidden="true">·</span>
@@ -163,7 +163,7 @@ export function BlogPostPage() {
           <TextReveal
             as="p"
             delay={0.08}
-            className="font-serif text-2xl sm:text-[26px] leading-relaxed text-neutral-800 mb-10 pb-8 border-b border-neutral-200"
+            className="font-serif text-2xl sm:text-[26px] leading-relaxed text-justify text-neutral-800 mb-10 pb-8 border-b border-neutral-200"
           >
             {article.summary}
           </TextReveal>
@@ -179,7 +179,7 @@ export function BlogPostPage() {
                 {section.paragraphs.map((paragraph, pIdx) => (
                   <p
                     key={pIdx}
-                    className={`text-base sm:text-[17px] text-neutral-800 leading-[1.85] ${
+                    className={`text-base sm:text-[17px] text-neutral-800 leading-[1.85] text-justify ${
                       sIdx === 0 && pIdx === 0
                         ? 'first-letter:text-5xl first-letter:font-serif first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[#C2363C]'
                         : ''
@@ -218,7 +218,7 @@ export function BlogPostPage() {
               </div>
               <Link
                 to={`/servicios#${relatedService.slug}`}
-                className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>EXPLORAR SERVICIO</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -238,7 +238,7 @@ export function BlogPostPage() {
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center px-4 py-2 border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
+                className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
               >
                 Facebook
               </a>
@@ -246,7 +246,7 @@ export function BlogPostPage() {
                 href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center px-4 py-2 border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
+                className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
               >
                 X / Twitter
               </a>
@@ -254,14 +254,14 @@ export function BlogPostPage() {
                 href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center px-4 py-2 border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
+                className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] transition-colors"
               >
                 WhatsApp
               </a>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] cursor-pointer transition-colors"
+                className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-neutral-300 hover:border-black text-xs font-medium uppercase tracking-[0.14em] cursor-pointer transition-colors"
               >
                 {copied ? (
                   <>

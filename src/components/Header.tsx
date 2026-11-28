@@ -59,8 +59,8 @@ export function Header() {
             />
           </Link>
 
-          {/* Zona 2: Enlaces de navegación (5 elementos en una sola línea) */}
-          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-7">
+          {/* Zona 2: Enlaces de navegación en una sola línea */}
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-5 xl:gap-6">
             {siteConfig.navigation.map((item) => (
               <NavLink
                 key={item.path}
@@ -86,14 +86,14 @@ export function Header() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 HABLEMOS DE VINO
               </a>
             ) : (
               <Link
                 to="/contacto"
-                className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 HABLEMOS DE VINO
               </Link>
@@ -105,7 +105,7 @@ export function Header() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-white border border-white/20 hover:border-[#C2363C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white border border-white/20 hover:border-[#C2363C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -144,7 +144,7 @@ export function Header() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Cerrar menú"
-                className="inline-flex items-center justify-center w-11 h-11 text-white border border-white/20 hover:border-[#C2363C] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-white border border-white/20 hover:border-[#C2363C] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -159,7 +159,7 @@ export function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
                     `py-3.5 border-b border-white/10 font-serif text-2xl tracking-wide transition-colors ${
-                      isActive ? 'text-[#C2363C]' : 'text-white hover:text-[#C2363C]'
+                      isActive ? 'text-[#DF454C] font-bold' : 'text-white hover:text-[#DF454C]'
                     }`
                   }
                 >
@@ -175,7 +175,7 @@ export function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex w-full items-center justify-center min-h-[48px] px-6 py-3.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+                  className="inline-flex w-full items-center justify-center min-h-[48px] px-6 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
                 >
                   HABLEMOS DE VINO
                 </a>
@@ -183,7 +183,7 @@ export function Header() {
                 <Link
                   to="/contacto"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex w-full items-center justify-center min-h-[48px] px-6 py-3.5 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+                  className="inline-flex w-full items-center justify-center min-h-[48px] px-6 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
                 >
                   HABLEMOS DE VINO
                 </Link>

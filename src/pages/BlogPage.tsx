@@ -106,7 +106,7 @@ export function BlogPage() {
   const activeImagePreview = newImageUpload || normalizeImageUrl(newImageUrl);
 
   useDocumentMeta({
-    title: 'Blog | EL UNIVERSO DEL VINO | MAURICIO EL SIBARITA',
+    title: 'Blog | EL MUNDO DEL VINO | MAURICIO EL SIBARITA',
     description:
       'Conocimiento, historias, tendencias y experiencias para descubrir y disfrutar la cultura del vino.',
     ogImage: siteConfig.images.brandCulture,
@@ -186,7 +186,7 @@ export function BlogPage() {
                 as="p"
                 immediate
                 delay={0.05}
-                className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#C2363C] mb-4"
+                className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
               >
                 Publicación editorial
               </TextReveal>
@@ -196,13 +196,13 @@ export function BlogPage() {
                 delay={0.12}
                 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white mb-5"
               >
-                EL UNIVERSO DEL VINO.
+                EL MUNDO DEL VINO
               </TextReveal>
               <TextReveal
                 as="p"
                 immediate
                 delay={0.22}
-                className="text-base sm:text-lg text-white/80 leading-relaxed"
+                className="text-base sm:text-lg text-white/80 leading-relaxed text-justify"
               >
                 Conocimiento, historias, tendencias y experiencias para descubrir y disfrutar la
                 cultura del vino.
@@ -216,7 +216,7 @@ export function BlogPage() {
                   setCmsOpen((prev) => !prev);
                   setCmsFeedback('');
                 }}
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 border border-white/30 hover:border-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-white/30 hover:border-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer transition-colors"
               >
                 {cmsOpen ? (
                   <>
@@ -343,7 +343,7 @@ export function BlogPage() {
                     />
                     <label
                       htmlFor="cms-image-file"
-                      className="inline-flex w-full items-center justify-center gap-2 min-h-[42px] px-4 py-2 bg-white border border-neutral-300 hover:border-black text-xs font-semibold uppercase tracking-[0.14em] text-black cursor-pointer transition-colors"
+                      className="inline-flex w-full items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-white border border-neutral-300 hover:border-black text-xs font-semibold uppercase tracking-[0.14em] text-black cursor-pointer transition-colors"
                     >
                       <Upload className="w-4 h-4 text-[#C2363C] shrink-0" aria-hidden="true" />
                       <span className="truncate">
@@ -446,7 +446,7 @@ export function BlogPage() {
               <button
                 type="submit"
                 disabled={isProcessingImage}
-                className="inline-flex items-center justify-center min-h-[44px] px-7 py-2.5 bg-[#C2363C] hover:bg-[#A12A2F] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-7 py-2.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer transition-colors"
               >
                 PUBLICAR EN VISTA PREVIA
               </button>
@@ -469,7 +469,7 @@ export function BlogPage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[40px] px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium uppercase tracking-[0.14em] whitespace-nowrap cursor-pointer transition-colors ${
                       isActive
                         ? 'bg-black text-white'
                         : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 hover:text-black'
@@ -493,7 +493,7 @@ export function BlogPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('Todas')}
-                className="min-h-[40px] px-6 py-2 bg-black text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                className="min-h-[40px] px-6 py-2 rounded-lg bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer transition-colors"
               >
                 VER TODOS LOS ARTÍCULOS
               </button>

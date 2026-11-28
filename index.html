@@ -2,11 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (e) {
+          if (e.filename && e.filename.indexOf('chrome-extension://') === 0) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        },
+        true
+      );
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MAURICIO EL SIBARITA | Cultura del Vino, Consultoría y Experiencias</title>
     <meta
       name="description"
-      content="Descubre el universo del vino con Mauricio el Sibarita: consultoría profesional, formación enológica, catas exclusivas, turismo enológico y cultura del servicio."
+      content="Descubre el mundo del vino con Mauricio el Sibarita: consultoría profesional, formación enológica, catas exclusivas, turismo enológico y cultura del servicio."
     />
     <meta
       name="keywords"
@@ -30,7 +42,7 @@
     <meta name="twitter:title" content="MAURICIO EL SIBARITA | Cultura del Vino y Experiencias" />
     <meta
       name="twitter:description"
-      content="Descubre el fascinante universo del vino a través de experiencias, formación, consultoría y cultura enológica."
+      content="Descubre el fascinante mundo del vino a través de experiencias, formación, consultoría y cultura enológica."
     />
 
     <!-- Editorial Typography: Cormorant Garamond + Montserrat -->

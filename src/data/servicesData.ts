@@ -1,3 +1,10 @@
+import servicioAsesoriaOficial from '../assets/images/servicio_asesoria_oficial.jpg';
+import servicioFormacionOficial from '../assets/images/servicio_formacion_oficial.jpg';
+import servicioCatasOficial from '../assets/images/servicio_catas_oficial.jpg';
+import servicioTurismoOficial from '../assets/images/servicio_turismo_oficial.jpg';
+import servicioComunicacionOficial from '../assets/images/servicio_comunicacion_v2.jpg';
+import servicioCulturaOficial from '../assets/images/servicio_cultura_oficial.jpg';
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -10,6 +17,7 @@ export interface ServiceItem {
   benefits: string[];
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   whatsappPresetMessage: string;
 }
 
@@ -36,8 +44,8 @@ export const servicesData: ServiceItem[] = [
       'Criterios claros de compra, conservación y márgenes por copa o botella',
       'Acompañamiento integral adaptado al perfil de cada establecimiento',
     ],
-    image: '/src/assets/images/service_consultoria_1795049828516.jpg',
-    imageAlt: 'Sala privada de vinos de restaurante de alta gama para asesoría profesional',
+    image: servicioAsesoriaOficial,
+    imageAlt: 'Mauricio El Sibarita brindando asesoría profesional sobre vinos con copa en mano',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Asesoría profesional.',
   },
@@ -64,8 +72,9 @@ export const servicesData: ServiceItem[] = [
       'Contenidos adaptados tanto a entusiastas como a brigadas de sala y ventas',
       'Material didáctico estructurado para consolidar el aprendizaje',
     ],
-    image: '/src/assets/images/service_formacion_1795049828359.jpg',
-    imageAlt: 'Mesa de formación enológica con cuatro copas de cata y cuaderno de notas',
+    image: servicioFormacionOficial,
+    imageAlt: 'Mauricio El Sibarita dictando una conferencia y sesión de formación enológica con copas de cata',
+    imagePosition: 'object-[center_12%]',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Formación y conocimiento.',
   },
@@ -92,8 +101,9 @@ export const servicesData: ServiceItem[] = [
       'Conducción cercana, elegante y enriquecedora para todos los niveles',
       'Integración cuidada de cristalería, ritmo de servicio y propuesta culinaria',
     ],
-    image: '/src/assets/images/service_catas_1795049827475.jpg',
-    imageAlt: 'Mesa elegante iluminada con velas preparada para una cata privada de vinos',
+    image: servicioCatasOficial,
+    imageAlt: 'Mauricio El Sibarita brindando con los asistentes en una cata y cena maridaje iluminada con velas',
+    imagePosition: 'object-[center_65%]',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Catas y experiencias.',
   },
@@ -119,8 +129,9 @@ export const servicesData: ServiceItem[] = [
       'Comprensión directa de suelos, climas y oficios de bodega',
       'Acompañamiento experto para transformar el viaje en conocimiento memorable',
     ],
-    image: '/src/assets/images/service_turismo_1795049827626.jpg',
-    imageAlt: 'Patio histórico de piedra de bodega tradicional y sala de barricas para turismo enológico',
+    image: servicioTurismoOficial,
+    imageAlt: 'Mauricio El Sibarita disfrutando una copa de vino tinto entre viñedos con montañas nevadas al fondo',
+    imagePosition: 'object-[center_18%]',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Turismo enológico.',
   },
@@ -146,8 +157,9 @@ export const servicesData: ServiceItem[] = [
       'Presentaciones de portafolio y lanzamientos con puesta en escena impecable',
       'Representación profesional orientada a construir confianza a largo plazo',
     ],
-    image: '/src/assets/images/service_comunicacion_1795049828701.jpg',
-    imageAlt: 'Botella de vino lacrada en rojo corporativo junto a copa de cristal sobre piedra travertino',
+    image: servicioComunicacionOficial,
+    imageAlt: 'Mauricio El Sibarita hablando con micrófono en una presentación ejecutiva con copas de vino',
+    imagePosition: 'object-[55%_20%]',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Comunicación y representación.',
   },
@@ -174,8 +186,9 @@ export const servicesData: ServiceItem[] = [
       'Optimización de condiciones de guarda y temperatura para expresar cada estilo',
       'Elevación tangible de la percepción de calidad por parte del invitado',
     ],
-    image: '/src/assets/images/service_servicio_1795049828181.jpg',
-    imageAlt: 'Sumiller sirviendo vino tinto desde decantador de cristal hacia copa fina',
+    image: servicioCulturaOficial,
+    imageAlt: 'Mauricio El Sibarita sosteniendo una copa de vino blanco junto a un decantador de cristal en cava',
+    imagePosition: 'object-[center_10%]',
     whatsappPresetMessage:
       'Hola Mauricio, me gustaría recibir más información sobre el servicio de Cultura y servicio del vino.',
   },

@@ -27,7 +27,7 @@ export function WhatsAppButton({
       'bg-transparent hover:bg-white hover:text-black text-white border border-white/35 hover:border-white',
   }[variant];
 
-  const baseClass = `inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 text-xs font-medium tracking-[0.16em] uppercase whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${variantClasses} ${className}`;
+  const baseClass = `inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-lg text-xs font-medium tracking-[0.16em] uppercase whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${variantClasses} ${className}`;
 
   if (whatsappUrl) {
     return (

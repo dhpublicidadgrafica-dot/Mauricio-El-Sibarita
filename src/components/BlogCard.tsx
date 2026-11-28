@@ -20,9 +20,9 @@ export function BlogCard({ article }: BlogCardProps) {
           />
         </Link>
 
-        <div className="p-6 sm:p-7">
+        <div className="p-6 sm:p-7 text-center md:text-left">
           {/* Metadatos editoriales sin cápsulas ni pills */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 mb-3">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-neutral-500 mb-3">
             <span className="font-medium uppercase tracking-[0.14em] text-[#C2363C]">
               {article.category}
             </span>
@@ -39,13 +39,13 @@ export function BlogCard({ article }: BlogCardProps) {
             </Link>
           </h3>
 
-          <p className="text-sm text-neutral-600 leading-relaxed mb-4">
+          <p className="text-sm text-neutral-600 leading-relaxed text-center md:text-justify mb-4">
             {article.summary}
           </p>
         </div>
       </div>
 
-      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-3 border-t border-neutral-100 flex items-center justify-between gap-4">
+      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-3 border-t border-neutral-100 flex flex-col md:flex-row items-center md:justify-between gap-2.5 md:gap-4 text-center md:text-left">
         <span className="text-xs text-neutral-500 truncate">{article.author}</span>
 
         <Link

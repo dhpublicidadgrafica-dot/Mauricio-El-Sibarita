@@ -1,4 +1,6 @@
-import brandLogo from '../assets/images/logo_mauricio_el_sibarita.png';
+import brandLogo from '../assets/images/logo_mauricio_el_sibarita_nuevo.png';
+import glossaryHeaderBg from '../assets/images/glosario_header_bg.jpg';
+import bookEditorialOfficial from '../assets/images/libro_oficial.jpg';
 
 export interface SocialProfileConfig {
   id: 'instagram' | 'facebook' | 'youtube';
@@ -20,9 +22,9 @@ export const siteConfig = {
     name: 'MAURICIO EL SIBARITA',
     shortName: 'Mauricio el Sibarita',
     tagline: 'Cultura del vino, conocimiento y experiencias',
-    heroQuote: 'El vino es cultura, conocimiento y una experiencia que merece ser vivida.',
+    heroQuote: 'El vino es cultura, conocimiento y una experiencia que merece ser vivida',
     heroSubcopy:
-      'Descubre el fascinante universo del vino a través de experiencias, formación, consultoría y cultura enológica.',
+      'Descubre el fascinante mundo del vino a través de experiencias, formación, consultoría y cultura enológica.',
     copyrightHolder: 'MAURICIO EL SIBARITA',
   },
 
@@ -34,12 +36,16 @@ export const siteConfig = {
     mauricioPortrait: '/src/assets/images/mauricio_portrait_1795049826448.jpg',
     mauricioPortraitIsProvisional: true,
     ctaBanner: '/src/assets/images/blog_oak_cellar_1795049829633.jpg',
+    bookEditorial: bookEditorialOfficial,
+    glossaryHeader: glossaryHeaderBg,
   },
 
   navigation: [
     { label: 'Inicio', path: '/' },
-    { label: 'Nosotros', path: '/nosotros' },
+    { label: 'Sobre mí', path: '/nosotros' },
     { label: 'Servicios', path: '/servicios' },
+    { label: 'Glosario', path: '/glosario' },
+    { label: 'Libro', path: '/libro' },
     { label: 'Blog', path: '/blog' },
     { label: 'Contacto', path: '/contacto' },
   ],
@@ -94,13 +100,13 @@ export const siteConfig = {
    * Estructura preparada para incorporar datos reales verificados sin inventar títulos ni premios.
    */
   aboutProfile: {
-    heroTitle: 'UNA PASIÓN, QUE SE CONVIRTIÓ EN UNA FORMA DE VIDA.',
+    heroTitle: 'UNA PASIÓN, QUE SE CONVIRTIÓ EN UNA FORMA DE VIDA',
     introParagraphs: [
       'El conocimiento se comparte. La pasión se transmite. Mauricio el Sibarita nace de la convicción de que el vino es una expresión viva de territorio, memoria y diálogo entre quienes lo elaboran y quienes lo disfrutan.',
       'Este espacio editorial está diseñado para presentar la voz, la trayectoria y la mirada profesional de Mauricio, integrando rigor técnico, sensibilidad gastronómica y cercanía en cada encuentro.',
     ],
     mission: {
-      title: 'NUESTRA MISIÓN',
+      title: 'MISIÓN',
       text: `Comunicar, promover y acercar la cultura del vino al mundo, transformando el conocimiento en experiencias, las experiencias en historias y las historias en oportunidades.
 
 A través de la comunicación especializada, la asesoría profesional, la formación, el turismo enológico y la creación de experiencias alrededor del vino, busco conectar personas, empresas, bodegas y culturas, contribuyendo al crecimiento y la difusión de la industria vitivinícola.
@@ -110,14 +116,14 @@ Creo en un vino que se aprende, se descubre, se disfruta y se comparte; un unive
 Desde Colombia para el mundo, mi misión es inspirar nuevas formas de descubrir, entender y vivir la cultura del vino.`,
     },
     vision: {
-      title: 'NUESTRA VISIÓN',
-      text: `Consolidar la marca como un referente internacional en la comunicación, divulgación y promoción de la cultura del vino, con una voz latinoamericana reconocible, influyente y respetada en la industria vitivinícola global.
+      title: 'VISIÓN',
+      text: `Consolidar a MAURICIO EL SIBARITA como una marca de proyección global y referente internacional en la comunicación, divulgación, promoción y desarrollo de la cultura del vino, posicionándose como una voz latinoamericana influyente, auténtica y respetada dentro de la industria vitivinícola mundial.
 
-Aspiro conectar mercados, bodegas, productores, profesionales, empresas y amantes del vino mediante experiencias, contenidos, proyectos editoriales, asesorías y propuestas innovadoras que trasciendan fronteras.
+Construir una plataforma de relacionamiento, conocimiento y generación de oportunidades que conecte estratégicamente a mercados, bodegas, productores, distribuidores, empresas, instituciones, profesionales y consumidores, a través de contenidos especializados, proyectos editoriales, experiencias enogastronómicas, asesorías, formación, alianzas comerciales e iniciativas innovadoras con alcance internacional.
 
-Que Mauricio El Sibarita sea reconocido como un embajador global de la cultura del vino, capaz de convertir el conocimiento en comunicación, la pasión en oportunidades y cada encuentro alrededor de una copa en una experiencia memorable.
+Proyectar la marca como un embajador de la cultura del vino, capaz de integrar conocimiento, comunicación, experiencias y visión empresarial para generar valor, impulsar conexiones comerciales, promover destinos vitivinícolas y acercar la riqueza del universo del vino a nuevas audiencias y mercados.
 
-Horizonte es internacional: llevar la esencia de la cultura del vino a nuevos públicos, conquistar espacios de comunicación y construir relaciones que dejen huella en el fascinante mundo vitivinícola`,
+Horizonte: trascender fronteras, construir alianzas de impacto y convertir a MAURICIO EL SIBARITA en una marca internacional que contribuya al crecimiento, la visibilidad y la evolución de la cultura del vino, llevando una perspectiva latinoamericana a los principales escenarios de la industria vitivinícola global.`,
     },
     editableSections: [
       {
@@ -160,9 +166,9 @@ Horizonte es internacional: llevar la esencia de la cultura del vino a nuevos p�
         title: 'Reconocimientos',
         isPlaceholder: false,
         items: [
-          `En el año 2024 recibí un reconocimiento internacional en los Vinoinfluencers World Awards, celebrados en Valladolid, España, como uno de los cinco mejores vino influencers del mundo en la categoría #WineSommelier. Representando a Colombia en este escenario internacional.
+          `En el año 2024 tuve el honor de recibir un importante reconocimiento internacional en los Vinoinfluencers World Awards, celebrados en Valladolid, España, al ser distinguido como uno de los cinco mejores creadores de contenido sobre vino del mundo en la categoría #WineSommelier, llevando con orgullo el nombre de Colombia a uno de los escenarios más representativos de la comunicación vinícola internacional.
 
-Pero mi propósito va más allá de los reconocimientos.`,
+Sin embargo, mi propósito va mucho más allá de los reconocimientos. Mi verdadera motivación es compartir conocimiento, acercar la cultura del vino a las personas, despertar curiosidad y contribuir a que el vino se entienda, se disfrute y se viva sin barreras ni complicaciones.`,
         ],
       },
       {

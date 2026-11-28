@@ -25,12 +25,18 @@ export function ServiceCard({ service, theme = 'dark' }: ServiceCardProps) {
             src={service.image}
             alt={service.imageAlt}
             darkFallback={isDark}
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className={`w-full h-full object-cover ${service.imagePosition || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
           />
         </div>
 
-        <div className="p-6 sm:p-7">
-          <p className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-[#C2363C] tabular-nums mb-2">
+        <div className="p-6 sm:p-7 text-center md:text-left">
+          <p
+            className={`font-sans tracking-[0.2em] uppercase tabular-nums mb-2 ${
+              isDark
+                ? 'text-[13px] font-bold text-[#DF454C]'
+                : 'text-xs font-semibold text-[#C2363C]'
+            }`}
+          >
             {service.number}
           </p>
 
@@ -39,7 +45,7 @@ export function ServiceCard({ service, theme = 'dark' }: ServiceCardProps) {
           </h3>
 
           <p
-            className={`text-sm leading-relaxed ${
+            className={`text-sm leading-relaxed text-center md:text-left lg:text-justify ${
               isDark ? 'text-white/75' : 'text-neutral-600'
             }`}
           >
@@ -48,7 +54,7 @@ export function ServiceCard({ service, theme = 'dark' }: ServiceCardProps) {
         </div>
       </div>
 
-      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2">
+      <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 text-center md:text-left">
         <Link
           to={`/servicios#${service.slug}`}
           className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2363C] ${

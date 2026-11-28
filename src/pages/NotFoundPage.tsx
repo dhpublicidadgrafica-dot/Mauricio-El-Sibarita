@@ -17,7 +17,7 @@ export function NotFoundPage() {
           as="p"
           immediate
           delay={0.05}
-          className="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-[#C2363C] tabular-nums mb-4"
+          className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.24em] text-[#DF454C] tabular-nums mb-4"
         >
           Error 404
         </TextReveal>
@@ -27,7 +27,7 @@ export function NotFoundPage() {
           delay={0.12}
           className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white mb-6"
         >
-          Esta copa aún no ha sido servida.
+          Esta copa aún no ha sido servida
         </TextReveal>
         <TextReveal
           as="p"
@@ -46,14 +46,14 @@ export function NotFoundPage() {
         >
           <Link
             to="/"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>VOLVER AL INICIO</span>
           </Link>
           <Link
             to="/servicios"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
           >
             <span>VER SERVICIOS</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

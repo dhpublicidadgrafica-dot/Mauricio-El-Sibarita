@@ -4,6 +4,7 @@ import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { EditorialImage } from '../components/EditorialImage';
 import { TextReveal } from '../components/TextReveal';
+import mauricioPortraitOfficial from '../assets/images/mauricio_sobre_inicio.jpg';
 
 export function AboutPage() {
   const whatsappUrl = buildWhatsAppUrl();
@@ -29,7 +30,7 @@ export function AboutPage() {
             as="p"
             immediate
             delay={0.05}
-            className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#C2363C] mb-4"
+            className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
             SOBRE MI
           </TextReveal>
@@ -50,10 +51,10 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5">
               <figure className="bg-neutral-100">
-                <div className="aspect-[3/4] w-full overflow-hidden">
+                <div className="aspect-[4/5] w-full overflow-hidden">
                   <EditorialImage
-                    src="/src/assets/images/mauricio_portrait_oficial.png"
-                    alt="Retrato oficial de Mauricio el Sibarita entre barricas de vino"
+                    src={mauricioPortraitOfficial}
+                    alt="Retrato oficial de Mauricio el Sibarita sosteniendo una copa de vino tinto entre barricas"
                     darkFallback={false}
                     priority
                     className="w-full h-full object-cover object-top"
@@ -69,22 +70,21 @@ export function AboutPage() {
                   delay={0.05}
                   className="font-serif text-3xl sm:text-4xl font-normal leading-tight text-black mb-6"
                 >
-                  El conocimiento se comparte. La pasión se transmite.
+                  El conocimiento se comparte. La pasión se transmite
                 </TextReveal>
                 <TextReveal
                   delay={0.15}
-                  className="space-y-4 text-base text-neutral-700 leading-relaxed max-w-2xl"
+                  className="space-y-4 text-base text-neutral-700 leading-relaxed text-justify max-w-2xl"
                 >
                   <p>
-                    Soy Mauricio Alejandro Tamayo Zuluaga, conocido en el universo del vino como
-                    Mauricio El Sibarita. Colombiano nacido en Medellín, Administrador de Empresas y
-                    Sommelier, con una trayectoria que comenzó en 2007 y que, desde entonces, se ha
-                    convertido en una apasionante aventura entre copas, viñedos, historias y
-                    culturas.
+                    Soy Mauricio Tamayo, conocido en el mundo del vino como Mauricio El Sibarita.
+                    Colombiano nacido en Medellín, Administrador de Empresas y Sommelier, con una
+                    trayectoria que comenzó en 2007 y que, desde entonces, se ha convertido en una
+                    apasionante aventura entre copas, viñedos, historias y culturas.
                   </p>
                   <p>
-                    Soy wineblogger, vino influencer, conferencista, escritor y comunicador de la
-                    cultura del vino. Mi propósito es compartir conocimiento, despertar curiosidad y
+                    Como wineblogger, vino influencer, conferencista, escritor y comunicador de la
+                    cultura del vino, mi propósito es compartir conocimiento, despertar curiosidad y
                     demostrar que el vino no tiene por qué ser complicado para convertirse en una
                     experiencia extraordinaria.
                   </p>
@@ -103,19 +103,17 @@ export function AboutPage() {
                     diferentes públicos.
                   </p>
                   <p>
-                    Creo que el vino es cultura, historia, conocimiento, territorio, gastronomía,
-                    emociones y, sobre todo, una extraordinaria excusa para encontrarnos.
+                    Estoy convencido que el vino es cultura, historia, conocimiento, territorio,
+                    gastronomía, emociones y, sobre todo, una extraordinaria excusa para
+                    encontrarnos.
                   </p>
                   <p>
                     No pretendo que todos sepan de vino. Me interesa que todos tengan la oportunidad
                     de descubrirlo.
                   </p>
-                  <p>
-                    Soy Mauricio El Sibarita. No solamente hablo de vino: vivo, comparto y comunico
-                    una pasión que no conoce fronteras.
-                  </p>
                   <p className="font-medium text-black">
-                    Porque tomar vino ayuda a descorchar ideas.
+                    No solamente hablo de vino: vivo, comparto y comunico una pasión que no conoce
+                    fronteras.
                   </p>
                 </TextReveal>
               </div>
@@ -135,7 +133,7 @@ export function AboutPage() {
                         {section.title}
                       </h3>
                     </div>
-                    <ul className="space-y-2 text-sm text-neutral-600 leading-relaxed">
+                    <ul className="space-y-2 text-sm text-neutral-600 leading-relaxed text-justify">
                       {section.items.map((item, idx) => (
                         <li key={idx} className="whitespace-pre-line">
                           {item}
@@ -159,7 +157,7 @@ export function AboutPage() {
                 <TextReveal
                   as="p"
                   delay={0.05}
-                  className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-4"
+                  className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-4"
                 >
                   Propósito
                 </TextReveal>
@@ -173,7 +171,7 @@ export function AboutPage() {
                 <TextReveal
                   as="p"
                   delay={0.2}
-                  className="text-base text-white/80 leading-relaxed whitespace-pre-line"
+                  className="text-base text-white/80 leading-relaxed text-justify whitespace-pre-line"
                 >
                   {siteConfig.aboutProfile.mission.text}
                 </TextReveal>
@@ -185,7 +183,7 @@ export function AboutPage() {
                 <TextReveal
                   as="p"
                   delay={0.1}
-                  className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-4"
+                  className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-4"
                 >
                   Horizonte
                 </TextReveal>
@@ -199,7 +197,7 @@ export function AboutPage() {
                 <TextReveal
                   as="p"
                   delay={0.25}
-                  className="text-base text-white/80 leading-relaxed whitespace-pre-line"
+                  className="text-base text-white/80 leading-relaxed text-justify whitespace-pre-line"
                 >
                   {siteConfig.aboutProfile.vision.text}
                 </TextReveal>
@@ -214,7 +212,7 @@ export function AboutPage() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/servicios"
-                className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-lg border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
               >
                 VER SERVICIOS
               </Link>
@@ -223,7 +221,7 @@ export function AboutPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
                 >
                   <span>CONTACTAR</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -231,7 +229,7 @@ export function AboutPage() {
               ) : (
                 <Link
                   to="/contacto"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
                 >
                   <span>CONTACTAR</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

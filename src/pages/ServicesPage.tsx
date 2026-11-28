@@ -34,7 +34,7 @@ export function ServicesPage() {
             as="p"
             immediate
             delay={0.05}
-            className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#C2363C] mb-4"
+            className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
             Líneas de trabajo
           </TextReveal>
@@ -44,13 +44,13 @@ export function ServicesPage() {
             delay={0.12}
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white max-w-4xl mb-6"
           >
-            UN UNIVERSO DE POSIBILIDADES.
+            UN UNIVERSO DE POSIBILIDADES
           </TextReveal>
           <TextReveal
             as="p"
             immediate
             delay={0.22}
-            className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl"
+            className="text-base sm:text-lg text-white/80 leading-relaxed text-justify max-w-2xl"
           >
             Seis líneas de servicio especializadas para empresas, establecimientos gastronómicos,
             bodegas y personas que buscan excelencia y autenticidad alrededor del vino.
@@ -92,7 +92,7 @@ export function ServicesPage() {
                         src={service.image}
                         alt={service.imageAlt}
                         darkFallback={isDarkSection}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full object-cover ${service.imagePosition || 'object-center'}`}
                       />
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export function ServicesPage() {
                     <TextReveal
                       as="p"
                       delay={0.16}
-                      className={`text-base leading-relaxed mb-8 ${
+                      className={`text-base leading-relaxed text-justify mb-8 ${
                         isDarkSection ? 'text-white/80' : 'text-neutral-700'
                       }`}
                     >
@@ -122,7 +122,13 @@ export function ServicesPage() {
 
                     <TextReveal delay={0.24} className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-9">
                       <div>
-                        <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#C2363C] mb-3.5">
+                        <h3
+                          className={`font-sans uppercase tracking-[0.18em] mb-3.5 ${
+                            isDarkSection
+                              ? 'text-[13px] font-bold text-[#DF454C]'
+                              : 'text-xs font-semibold text-[#C2363C]'
+                          }`}
+                        >
                           {service.focusTitle}
                         </h3>
                         <ul
@@ -134,7 +140,11 @@ export function ServicesPage() {
                             <li key={item} className="flex items-start gap-2.5">
                               <span
                                 aria-hidden="true"
-                                className="text-[#C2363C] font-semibold leading-5"
+                                className={
+                                  isDarkSection
+                                    ? 'text-[#DF454C] font-bold leading-5'
+                                    : 'text-[#C2363C] font-semibold leading-5'
+                                }
                               >
                                 —
                               </span>
@@ -145,7 +155,13 @@ export function ServicesPage() {
                       </div>
 
                       <div>
-                        <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#C2363C] mb-3.5">
+                        <h3
+                          className={`font-sans uppercase tracking-[0.18em] mb-3.5 ${
+                            isDarkSection
+                              ? 'text-[13px] font-bold text-[#DF454C]'
+                              : 'text-xs font-semibold text-[#C2363C]'
+                          }`}
+                        >
                           Beneficios clave
                         </h3>
                         <ul
@@ -177,7 +193,7 @@ export function ServicesPage() {
                           href={serviceWhatsAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
+                          className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
                         >
                           <span>SOLICITAR INFORMACIÓN</span>
                           <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -185,7 +201,7 @@ export function ServicesPage() {
                       ) : (
                         <Link
                           to={`/contacto?servicio=${encodeURIComponent(service.slug)}`}
-                          className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3 bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
+                          className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
                         >
                           <span>SOLICITAR INFORMACIÓN</span>
                           <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

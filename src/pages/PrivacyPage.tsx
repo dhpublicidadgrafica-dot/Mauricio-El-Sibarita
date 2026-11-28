@@ -13,12 +13,12 @@ export function PrivacyPage() {
   return (
     <div>
       <section className="bg-black text-white pt-32 pb-14 lg:pt-40 lg:pb-16 border-b border-white/15">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
           <TextReveal
             as="p"
             immediate
             delay={0.05}
-            className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#C2363C] mb-4"
+            className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
             Información legal
           </TextReveal>
@@ -34,7 +34,7 @@ export function PrivacyPage() {
       </section>
 
       <section className="bg-white text-black py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-base text-neutral-700 leading-relaxed">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-base text-neutral-700 leading-relaxed text-center md:text-justify">
           <p className="text-xs uppercase tracking-[0.16em] text-[#C2363C] font-semibold">
             Documento corporativo editable para publicación en producción
           </p>

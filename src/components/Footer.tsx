@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="bg-black text-white border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10 text-center md:text-left">
           {/* Columna 1: Marca */}
           <div className="lg:col-span-4 space-y-5">
             <Link
@@ -21,10 +21,10 @@ export function Footer() {
               <img
                 src={siteConfig.images.logo}
                 alt={siteConfig.brand.name}
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-12 sm:h-14 w-auto object-contain mx-auto md:mx-0"
               />
             </Link>
-            <p className="text-sm text-white/70 leading-relaxed max-w-sm">
+            <p className="text-sm text-white/70 leading-relaxed text-center md:text-left lg:text-justify max-w-sm mx-auto md:mx-0">
               {siteConfig.brand.heroQuote}
             </p>
             <div className="pt-2">
@@ -37,7 +37,7 @@ export function Footer() {
 
           {/* Columna 2: Navegación */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#C2363C]">
+            <h3 className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-[#DF454C]">
               Navegación
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -56,7 +56,7 @@ export function Footer() {
 
           {/* Columna 3: Resumen de servicios */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#C2363C]">
+            <h3 className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-[#DF454C]">
               Servicios
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -76,11 +76,11 @@ export function Footer() {
 
           {/* Columna 4: Datos de contacto */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#C2363C]">
+            <h3 className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-[#DF454C]">
               Contacto
             </h3>
             <ul className="space-y-3.5 text-sm text-white/75">
-              <li className="flex items-start gap-3">
+              <li className="flex items-start justify-center md:justify-start gap-3">
                 <Mail className="w-4 h-4 text-[#C2363C] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <Link
@@ -96,7 +96,7 @@ export function Footer() {
                   )}
                 </div>
               </li>
-              <li className="flex items-start gap-3">
+              <li className="flex items-start justify-center md:justify-start gap-3">
                 <Phone className="w-4 h-4 text-[#C2363C] shrink-0 mt-0.5" aria-hidden="true" />
                 {buildWhatsAppUrl() ? (
                   <a
@@ -116,7 +116,7 @@ export function Footer() {
         </div>
 
         {/* Barra inferior legal */}
-        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/55">
+        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55 text-center md:text-left">
           <p className="tabular-nums">
             © {currentYear} {siteConfig.brand.copyrightHolder}. Todos los derechos reservados.
           </p>
