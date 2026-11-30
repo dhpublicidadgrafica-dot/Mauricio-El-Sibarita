@@ -42,7 +42,7 @@ export const siteConfig = {
 
   navigation: [
     { label: 'Inicio', path: '/' },
-    { label: 'Sobre mí', path: '/nosotros' },
+    { label: 'Sobre mí', path: '/sobre-mi' },
     { label: 'Servicios', path: '/servicios' },
     { label: 'Glosario', path: '/glosario' },
     { label: 'Libro', path: '/libro' },
@@ -96,7 +96,7 @@ export const siteConfig = {
   ] as SocialProfileConfig[],
 
   /**
-   * Contenido editable de la página Nosotros.
+   * Contenido editable de la página Sobre mí.
    * Estructura preparada para incorporar datos reales verificados sin inventar títulos ni premios.
    */
   aboutProfile: {

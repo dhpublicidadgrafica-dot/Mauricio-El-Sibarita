@@ -32,7 +32,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] tracking-tight text-white mb-6"
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] tracking-tight text-white text-center md:text-left mb-6"
           >
             “{siteConfig.brand.heroQuote}”
           </motion.h1>
@@ -41,7 +41,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="font-sans text-base sm:text-lg text-white/85 leading-relaxed text-justify max-w-2xl mb-10"
+            className="font-sans text-base sm:text-lg text-white/85 leading-relaxed text-center md:text-justify max-w-2xl mx-auto md:mx-0 mb-10"
           >
             {siteConfig.brand.heroSubcopy}
           </motion.p>
@@ -61,7 +61,7 @@ export function Hero() {
             </Link>
 
             <Link
-              to="/nosotros"
+              to="/sobre-mi"
               className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 rounded-lg bg-transparent hover:bg-white hover:text-black text-white border border-white/45 hover:border-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
             >
               CONOCE MI HISTORIA

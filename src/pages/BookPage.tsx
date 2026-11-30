@@ -16,12 +16,12 @@ export function BookPage() {
     <div>
       {/* Cabecera editorial */}
       <section className="bg-black text-white pt-32 pb-16 lg:pt-40 lg:pb-20 border-b border-white/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
           <TextReveal
             as="p"
             immediate
             delay={0.05}
-            className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
+            className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] text-left mb-4"
           >
             Obra editorial
           </TextReveal>
@@ -29,7 +29,7 @@ export function BookPage() {
             as="h1"
             immediate
             delay={0.12}
-            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white max-w-4xl mx-auto md:mx-0 mb-6"
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white text-left max-w-4xl mb-6"
           >
             MUY PRONTO, EL VINO TENDRÁ MUCHO QUE CONTARTE…
           </TextReveal>

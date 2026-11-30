@@ -90,7 +90,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 className="pt-4 border-t border-neutral-200 flex flex-wrap items-center gap-8"
               >
                 <Link
-                  to="/nosotros"
+                  to="/sobre-mi"
                   className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:text-[#C2363C] transition-colors"
                 >
                   <span>CONOCE MI HISTORIA</span>
@@ -238,7 +238,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
               </TextReveal>
               <TextReveal delay={0.28} y={16}>
                 <Link
-                  to="/nosotros"
+                  to="/sobre-mi"
                   className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
                 >
                   <span>CONOCE MI HISTORIA</span>

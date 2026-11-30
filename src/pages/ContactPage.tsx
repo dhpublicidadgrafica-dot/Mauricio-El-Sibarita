@@ -130,7 +130,7 @@ export function ContactPage() {
                   Sigue las actualizaciones, reflexiones y experiencias alrededor de la cultura del
                   vino.
                 </p>
-                <SocialLinks variant="light" showLabels />
+                <SocialLinks variant="light" showLabels size="compact" />
               </div>
             </aside>
 

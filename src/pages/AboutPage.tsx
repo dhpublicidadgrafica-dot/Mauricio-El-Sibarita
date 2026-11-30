@@ -9,7 +9,7 @@ import mauricioPortraitOfficial from '../assets/images/mauricio_sobre_inicio.jpg
 export function AboutPage() {
   const whatsappUrl = buildWhatsAppUrl();
   useDocumentMeta({
-    title: 'Nosotros | MAURICIO EL SIBARITA',
+    title: 'Sobre mí | MAURICIO EL SIBARITA',
     description:
       'Conoce la historia, trayectoria, filosofía profesional, misión y visión de Mauricio el Sibarita en la cultura del vino.',
     ogImage: siteConfig.images.mauricioPortrait,
@@ -205,11 +205,11 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-14 pt-10 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <TextReveal as="p" delay={0.1} className="font-serif text-2xl sm:text-3xl text-white">
+          <div className="mt-14 pt-10 border-t border-white/15 flex flex-col items-center justify-center text-center gap-6">
+            <TextReveal as="p" delay={0.1} className="font-serif text-2xl sm:text-3xl text-white max-w-2xl">
               ¿Deseas colaborar o diseñar una experiencia en torno al vino?
             </TextReveal>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/servicios"
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-lg border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
