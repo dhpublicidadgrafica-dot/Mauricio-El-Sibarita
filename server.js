@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -9,6 +10,22 @@ const distDir = path.resolve(__dirname, 'dist');
 const indexHtmlPath = path.join(distDir, 'index.html');
 const port = Number(process.env.PORT) || 3000;
 const host = '0.0.0.0';
+
+function ensureBuildExists() {
+  if (fs.existsSync(indexHtmlPath)) {
+    return;
+  }
+  const viteBin = path.join(__dirname, 'node_modules', 'vite', 'bin', 'vite.js');
+  if (fs.existsSync(viteBin)) {
+    console.log('dist/ not found. Running Vite production build automatically...');
+    execFileSync(process.execPath, [viteBin, 'build'], {
+      cwd: __dirname,
+      stdio: 'inherit',
+    });
+  }
+}
+
+ensureBuildExists();
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
