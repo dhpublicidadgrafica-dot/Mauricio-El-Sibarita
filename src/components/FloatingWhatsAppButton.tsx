@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
+import whatsappIcon from '../assets/images/whatsapp_icon.png';
 
 export function FloatingWhatsAppButton() {
   const whatsappUrl = buildWhatsAppUrl();
@@ -17,9 +18,8 @@ export function FloatingWhatsAppButton() {
       className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-30 inline-flex items-center justify-center rounded-xl transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2363C]"
     >
       <img
-        src="/src/assets/images/whatsapp_icon.png"
+        src={whatsappIcon}
         alt="Contactar por WhatsApp"
-        referrerPolicy="no-referrer"
         className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-lg"
       />
     </a>

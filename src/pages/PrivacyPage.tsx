@@ -34,9 +34,9 @@ export function PrivacyPage() {
       </section>
 
       <section className="bg-white text-black py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-base text-neutral-700 leading-relaxed text-center md:text-justify">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-base text-neutral-700 leading-relaxed text-justify">
           <p className="text-xs uppercase tracking-[0.16em] text-[#C2363C] font-semibold">
-            Documento corporativo editable para publicación en producción
+            Política vigente de tratamiento de datos personales
           </p>
 
           <TextReveal delay={0.08} className="space-y-3">

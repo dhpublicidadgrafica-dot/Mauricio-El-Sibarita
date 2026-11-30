@@ -1,3 +1,8 @@
+import blogTerroirImg from '../assets/images/blog_terroir_grapes_1795049828472.jpg';
+import blogOakCellarImg from '../assets/images/blog_oak_cellar_1795049829633.jpg';
+import blogCrystalGlassesImg from '../assets/images/blog_crystal_glasses_1795049828962.jpg';
+import blogMaridajeImg from '../assets/images/service_catas_1795049827475.jpg';
+
 export type BlogCategory =
   | 'Cultura del vino'
   | 'Historia y curiosidades'
@@ -56,7 +61,7 @@ export const initialBlogArticles: BlogArticle[] = [
     author: 'Mauricio el Sibarita (Redacción editorial)',
     summary:
       'Una aproximación reflexiva sobre cómo el suelo, el microclima y la mano del viticultor dialogan para dar identidad irrepetible a cada añada.',
-    image: '/src/assets/images/blog_terroir_grapes_1795049828472.jpg',
+    image: blogTerroirImg,
     imageAlt: 'Racimo de uvas tintas maduras en cepa antigua con rocío matinal',
     isDemoContent: true,
     pullQuote:
@@ -93,7 +98,7 @@ export const initialBlogArticles: BlogArticle[] = [
     author: 'Mauricio el Sibarita (Redacción editorial)',
     summary:
       'Por qué la barrica no busca ocultar la fruta, sino acompañar la evolución del vino mediante una microoxigenación paciente y respetuosa.',
-    image: '/src/assets/images/blog_oak_cellar_1795049829633.jpg',
+    image: blogOakCellarImg,
     imageAlt: 'Barricas de roble descansando en bodega subterránea de piedra con haz de luz natural',
     isDemoContent: true,
     pullQuote:
@@ -130,7 +135,7 @@ export const initialBlogArticles: BlogArticle[] = [
     author: 'Mauricio el Sibarita (Redacción editorial)',
     summary:
       'Cómo la geometría del cáliz, la temperatura exacta y la decantación consciente transforman por completo la expresión aromática de un vino.',
-    image: '/src/assets/images/blog_crystal_glasses_1795049828962.jpg',
+    image: blogCrystalGlassesImg,
     imageAlt: 'Tres copas de cristal fino de distintas geometrías alineadas sobre piedra oscura',
     isDemoContent: true,
     pullQuote:
@@ -162,7 +167,7 @@ export const initialBlogArticles: BlogArticle[] = [
     author: 'Mauricio el Sibarita (Redacción editorial)',
     summary:
       'Más allá de las reglas rígidas entre colores, explorar pesos, acidez, grasas y texturas abre infinitas posibilidades en la mesa.',
-    image: '/src/assets/images/service_catas_1795049827475.jpg',
+    image: blogMaridajeImg,
     imageAlt: 'Mesa de degustación y maridaje con copas de vino y propuesta gastronómica artesanal',
     isDemoContent: true,
     pullQuote:

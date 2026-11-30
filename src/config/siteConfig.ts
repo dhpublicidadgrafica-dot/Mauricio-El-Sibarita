@@ -1,4 +1,9 @@
 import brandLogo from '../assets/images/logo_mauricio_el_sibarita_nuevo.png';
+import heroImage from '../assets/images/hero_sibarita_wine_1795049824653.jpg';
+import brandCultureImage from '../assets/images/brand_culture_vineyard_1795049824778.jpg';
+import experiencesBannerImage from '../assets/images/experiences_banner_1795049828354.jpg';
+import mauricioPortraitOfficial from '../assets/images/mauricio_sobre_inicio.jpg';
+import ctaBannerImage from '../assets/images/blog_oak_cellar_1795049829633.jpg';
 import glossaryHeaderBg from '../assets/images/glosario_header_bg.jpg';
 import bookEditorialOfficial from '../assets/images/libro_oficial.jpg';
 
@@ -30,12 +35,12 @@ export const siteConfig = {
 
   images: {
     logo: brandLogo,
-    hero: '/src/assets/images/hero_sibarita_wine_1795049824653.jpg',
-    brandCulture: '/src/assets/images/brand_culture_vineyard_1795049824778.jpg',
-    experiencesBanner: '/src/assets/images/experiences_banner_1795049828354.jpg',
-    mauricioPortrait: '/src/assets/images/mauricio_portrait_1795049826448.jpg',
-    mauricioPortraitIsProvisional: true,
-    ctaBanner: '/src/assets/images/blog_oak_cellar_1795049829633.jpg',
+    hero: heroImage,
+    brandCulture: brandCultureImage,
+    experiencesBanner: experiencesBannerImage,
+    mauricioPortrait: mauricioPortraitOfficial,
+    mauricioPortraitIsProvisional: false,
+    ctaBanner: ctaBannerImage,
     bookEditorial: bookEditorialOfficial,
     glossaryHeader: glossaryHeaderBg,
   },
@@ -63,7 +68,7 @@ export const siteConfig = {
     whatsappDisplayPlaceholder: 'Número WhatsApp corporativo (por configurar)',
     defaultWhatsAppMessage:
       'Hola Mauricio, me gustaría conversar sobre tus servicios y experiencias alrededor del mundo del vino.',
-    locationDisplay: 'Atención internacional y presencial (ubicación configurable)',
+    locationDisplay: 'Medellín, Colombia · Atención nacional e internacional',
     /**
      * Endpoint activo para envío directo de mensajes del formulario a la bandeja corporativa.
      */

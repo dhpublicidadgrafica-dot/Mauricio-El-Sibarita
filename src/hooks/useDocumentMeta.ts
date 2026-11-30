@@ -37,10 +37,10 @@ export function useDocumentMeta({
     const currentUrl = window.location.origin + window.location.pathname;
     upsertMetaTag('property', 'og:url', currentUrl);
 
-    if (ogImage) {
+    if (ogImage && !ogImage.startsWith('data:')) {
       const absoluteImage = ogImage.startsWith('http')
         ? ogImage
-        : `${window.location.origin}${ogImage}`;
+        : `${window.location.origin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
       upsertMetaTag('property', 'og:image', absoluteImage);
       upsertMetaTag('name', 'twitter:image', absoluteImage);
     }
