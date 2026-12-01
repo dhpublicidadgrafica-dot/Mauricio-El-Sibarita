@@ -1,32 +1,109 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { EditorialImage } from './EditorialImage';
+import { HERO_AUTOPLAY_MS, heroSlidesData } from '../data/heroSlidesData';
 
 export function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const totalSlides = heroSlidesData.length;
+
+  const goToNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % totalSlides);
+  }, [totalSlides]);
+
+  const goToPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+  }, [totalSlides]);
+
+  // Desplazamiento automático cada 4 segundos; se reinicia cuando el usuario cambia manualmente
+  useEffect(() => {
+    if (totalSlides <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % totalSlides);
+    }, HERO_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [activeIndex, totalSlides]);
+
   return (
     <section
       aria-label="Presentación principal de Mauricio el Sibarita"
       className="relative min-h-screen w-full flex items-center bg-black text-white overflow-hidden"
     >
-      {/* Fotografía cinematográfica de fondo */}
+      {/* Carrusel de imágenes cinematográficas de fondo (Escritorio + Móvil independientes) */}
       <div className="absolute inset-0">
-        <EditorialImage
-          src={siteConfig.images.hero}
-          alt="Copa de cristal con vino tinto en bodega de piedra iluminada con luz cálida"
-          priority
-          className="w-full h-full object-cover object-center scale-[1.02]"
-        />
-        {/* Scrim medido para contraste WCAG AA superior a 4.5:1 */}
+        {heroSlidesData.map((slide, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              {/* Imagen para escritorio (md y superiores) */}
+              <img
+                src={slide.desktopImage}
+                alt={isActive ? slide.alt : ''}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className={`hidden md:block w-full h-full object-cover ${
+                  slide.desktopPosition || 'object-center'
+                } transition-transform duration-[4500ms] ease-out ${
+                  isActive ? 'scale-[1.03]' : 'scale-100'
+                }`}
+              />
+              {/* Imagen para móvil (menores a md) */}
+              <img
+                src={slide.mobileImage}
+                alt={isActive ? slide.alt : ''}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className={`block md:hidden w-full h-full object-cover ${
+                  slide.mobilePosition || 'object-center'
+                } transition-transform duration-[4500ms] ease-out ${
+                  isActive ? 'scale-[1.03]' : 'scale-100'
+                }`}
+              />
+            </div>
+          );
+        })}
+
+        {/* Scrim medido para contraste WCAG AA superior a 4.5:1 sobre cualquier fotografía */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/55"
+          className="absolute inset-0 z-[2] bg-gradient-to-t from-black/90 via-black/60 to-black/55"
         />
       </div>
 
+      {/* Flechas laterales de navegación manual */}
+      {totalSlides > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={goToPrev}
+            aria-label="Imagen anterior del banner"
+            className="absolute left-2.5 sm:left-5 lg:left-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-black/45 hover:bg-[#C2363C] text-white border border-white/25 hover:border-[#C2363C] backdrop-blur-xs cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={goToNext}
+            aria-label="Siguiente imagen del banner"
+            className="absolute right-2.5 sm:right-5 lg:right-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-black/45 hover:bg-[#C2363C] text-white border border-white/25 hover:border-[#C2363C] backdrop-blur-xs cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </>
+      )}
+
       {/* Contenido editorial principal */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 md:pt-32 md:pb-24">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-14 sm:px-20 lg:px-24 xl:px-8 pt-28 pb-24 md:pt-32 md:pb-28">
         <div className="max-w-3xl">
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
@@ -69,6 +146,34 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* Indicadores inferiores de diapositiva */}
+      {totalSlides > 1 && (
+        <div
+          role="tablist"
+          aria-label="Seleccionar imagen de fondo"
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5"
+        >
+          {heroSlidesData.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Ir a la imagen ${index + 1} de ${totalSlides}`}
+                onClick={() => setActiveIndex(index)}
+                className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  isActive
+                    ? 'w-10 bg-[#DF454C]'
+                    : 'w-5 bg-white/40 hover:bg-white/75'
+                }`}
+              />
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
