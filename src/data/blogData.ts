@@ -1,3 +1,4 @@
+import imgCalendarioCepas from '../assets/images/blog_calendario_cepas_v2.png';
 import imgCultura1Copa from '../assets/images/blog_cultura_1_copa.jpg';
 import imgCultura2Conversacion from '../assets/images/blog_cultura_2_conversacion.jpg';
 import imgCultura3IdiomaCata from '../assets/images/blog_cultura_3_idioma_cata.jpg';
@@ -69,6 +70,23 @@ export interface PairingTableData {
   rows: [string, string, string][];
 }
 
+export interface GrapeCalendarEntry {
+  day: string;
+  variety: string;
+}
+
+export interface GrapeCalendarMonth {
+  month: string;
+  entries: GrapeCalendarEntry[];
+  emptyNote?: string;
+}
+
+export interface GrapeCalendarData {
+  title: string;
+  subtitle?: string;
+  months: GrapeCalendarMonth[];
+}
+
 export interface BlogArticle {
   id: string;
   slug: string;
@@ -80,10 +98,12 @@ export interface BlogArticle {
   summary: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   isDemoContent: boolean;
   pullQuote?: string;
   tip?: string;
   pairingTable?: PairingTableData;
+  grapeCalendar?: GrapeCalendarData;
   sections: {
     heading?: string;
     paragraphs: string[];
@@ -91,12 +111,140 @@ export interface BlogArticle {
   relatedServiceSlug?: string;
 }
 
-const STORAGE_KEY = 'mauricio_sibarita_cms_articles_v4';
+const STORAGE_KEY = 'mauricio_sibarita_cms_articles_v6';
 
 export const initialBlogArticles: BlogArticle[] = [
   // =========================================================================
-  // 1. CULTURA DEL VINO (3 artículos)
+  // 1. CULTURA DEL VINO (4 artículos)
   // =========================================================================
+  {
+    id: 'cultura-4',
+    slug: 'el-calendario-mundial-de-las-cepas',
+    title: 'El Calendario Mundial de las Cepas',
+    category: 'Cultura del vino',
+    publishedAt: 'Diciembre 2026',
+    readTime: '4 min de lectura',
+    author: 'Mauricio El Sibarita',
+    summary:
+      '365 días para celebrar la cultura del vino: un recorrido de enero a diciembre por las efemérides internacionales de las variedades de uva más emblemáticas y singulares del mundo.',
+    image: imgCalendarioCepas,
+    imageAlt:
+      'Viñedo con racimos de uva tinta y los doce meses del año ilustrando el Calendario Mundial de las Cepas',
+    imagePosition: 'object-[center_10%]',
+    isDemoContent: false,
+    relatedServiceSlug: 'formacion-y-conocimiento',
+    sections: [
+      {
+        heading: '365 días para celebrar la cultura del vino',
+        paragraphs: [
+          'El vino también tiene su calendario de celebraciones. A lo largo del año, distintas fechas invitan a descubrir, recordar y brindar por las variedades de uva que dan vida a algunos de los vinos más interesantes del mundo. El Calendario Mundial de las Cepas reúne estas efemérides en un recorrido de enero a diciembre: desde variedades reconocidas internacionalmente, como Malbec, Syrah, Chardonnay y Cabernet Sauvignon, hasta otras que despiertan la curiosidad, como Furmint, Xinomavro, Mavrud o Saperavi.',
+          'Más que una lista de fechas, es una invitación a explorar la diversidad del universo vitivinícola, conocer el origen y las particularidades de cada cepa, probar nuevas etiquetas y compartir historias alrededor de una copa. Porque el vino se disfruta… y también se celebra.',
+        ],
+      },
+    ],
+    grapeCalendar: {
+      title: 'Calendario Mundial de las Cepas',
+      subtitle: 'Efemérides internacionales de enero a diciembre',
+      months: [
+        {
+          month: 'Enero',
+          emptyNote: 'Sin fecha internacional destacada',
+          entries: [],
+        },
+        {
+          month: 'Febrero',
+          entries: [
+            { day: '1', variety: 'Furmint' },
+            { day: '16', variety: 'Syrah' },
+          ],
+        },
+        {
+          month: 'Marzo',
+          entries: [{ day: '13', variety: 'Riesling' }],
+        },
+        {
+          month: 'Abril',
+          entries: [
+            { day: '14', variety: 'Tannat' },
+            { day: '17', variety: 'Malbec' },
+            { day: '24', variety: 'Viognier' },
+            { day: '27', variety: 'Marselan' },
+          ],
+        },
+        {
+          month: 'Mayo',
+          entries: [
+            { day: '1', variety: 'Sauvignon Blanc' },
+            { day: '9', variety: 'Moscato' },
+            { day: '17', variety: 'Pinot Grigio' },
+            { day: '21', variety: 'Chardonnay' },
+          ],
+        },
+        {
+          month: 'Junio',
+          entries: [
+            { day: '12', variety: 'Verdejo' },
+            { day: '13', variety: 'Chenin Blanc' },
+            { day: '21', variety: 'Lambrusco' },
+          ],
+        },
+        {
+          month: 'Julio',
+          entries: [{ day: '23', variety: 'Shiraz' }],
+        },
+        {
+          month: 'Agosto',
+          entries: [
+            { day: '1', variety: 'Albariño' },
+            { day: '13', variety: 'Prosecco' },
+            { day: '18', variety: 'Pinot Noir' },
+          ],
+        },
+        {
+          month: 'Septiembre',
+          entries: [
+            { day: '1', variety: 'Cap Classique' },
+            { day: '3', variety: 'Cabernet Sauvignon' },
+            { day: '4', variety: 'Sangiovese' },
+            { day: '18', variety: 'Garnacha' },
+          ],
+        },
+        {
+          month: 'Octubre',
+          entries: [
+            { day: '5', variety: 'Vranec' },
+            { day: '6', variety: 'Vinos naranjas' },
+            { day: '10', variety: 'Pinotage' },
+            { day: '14', variety: 'Prokupac' },
+            { day: '23', variety: 'Champagne' },
+            { day: '26', variety: 'Mavrud' },
+            { day: '29', variety: 'Cariñena' },
+          ],
+        },
+        {
+          month: 'Noviembre',
+          entries: [
+            { day: '1', variety: 'Xinomavro' },
+            { day: '7', variety: 'Merlot' },
+            { day: '12', variety: 'Tempranillo' },
+            { day: '18', variety: 'Zinfandel' },
+            { day: '19', variety: 'Gamay' },
+            { day: '24', variety: 'Carménère' },
+            { day: '30', variety: 'Saperavi' },
+          ],
+        },
+        {
+          month: 'Diciembre',
+          entries: [
+            { day: '1', variety: 'Maratheftiko' },
+            { day: '4', variety: 'Cabernet Franc' },
+            { day: '10', variety: 'Furmint (Aszú)' },
+            { day: '16', variety: 'Pinot Meunier' },
+          ],
+        },
+      ],
+    },
+  },
   {
     id: 'cultura-1',
     slug: 'el-vino-no-se-toma-se-interpreta',

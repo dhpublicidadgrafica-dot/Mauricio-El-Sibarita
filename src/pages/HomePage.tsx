@@ -235,8 +235,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 className="space-y-4 text-base text-neutral-700 leading-relaxed text-justify mb-9 max-w-2xl"
               >
                 <p>
-                  Soy Mauricio Alejandro Tamayo Zuluaga, conocido en el mundo del vino como
-                  Mauricio El Sibarita.
+                  Soy Mauricio Tamayo, conocido en el mundo del vino como Mauricio El Sibarita.
                 </p>
                 <p>
                   Colombiano nacido en Medellín, Administrador de Empresas y Sommelier, con una

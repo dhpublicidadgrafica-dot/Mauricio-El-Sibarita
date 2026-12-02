@@ -158,13 +158,13 @@ export function BlogPostPage() {
       <article className="bg-white text-black pb-20 lg:pb-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 pt-10">
           <div className="aspect-[16/9] w-full overflow-hidden bg-neutral-100">
-            <EditorialImage
-              src={article.image}
-              alt={article.imageAlt}
-              darkFallback={false}
-              priority
-              className="w-full h-full object-cover"
-            />
+              <EditorialImage
+                src={article.image}
+                alt={article.imageAlt}
+                darkFallback={false}
+                priority
+                className={`w-full h-full object-cover ${article.imagePosition || 'object-center'}`}
+              />
           </div>
         </div>
 
@@ -245,6 +245,68 @@ export function BlogPostPage() {
                 </table>
               </div>
             </div>
+          )}
+
+          {/* Calendario mundial de cepas (si el artículo lo incluye) */}
+          {article.grapeCalendar && (
+            <section
+              aria-label={article.grapeCalendar.title}
+              className="my-12 border border-neutral-200 rounded-lg overflow-hidden bg-white"
+            >
+              <div className="bg-black text-white px-6 py-5 border-b border-white/10">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-wide uppercase">
+                  Calendario Mundial de las{' '}
+                  <span className="text-[#DF454C]">Cepas</span>
+                </h2>
+                {article.grapeCalendar.subtitle && (
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+                    {article.grapeCalendar.subtitle}
+                  </p>
+                )}
+              </div>
+
+              <div className="divide-y divide-neutral-200">
+                {article.grapeCalendar.months.map((row, idx) => (
+                  <div
+                    key={row.month}
+                    className={`flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 px-5 py-4 ${
+                      idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50'
+                    }`}
+                  >
+                    <div className="sm:w-36 shrink-0">
+                      <span className="inline-block w-full sm:w-32 text-center px-3 py-1.5 rounded-lg bg-[#C2363C] text-white text-xs font-bold uppercase tracking-[0.16em]">
+                        {row.month}
+                      </span>
+                    </div>
+
+                    <div className="flex-1 text-sm sm:text-[15px] text-neutral-800 leading-relaxed">
+                      {row.entries.length === 0 ? (
+                        <span className="italic text-neutral-500">
+                          {row.emptyNote || 'Sin fecha internacional destacada'}
+                        </span>
+                      ) : (
+                        <ul className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                          {row.entries.map((entry, eIdx) => (
+                            <li key={`${row.month}-${entry.day}-${entry.variety}`} className="inline-flex items-center">
+                              <span className="font-bold text-black">{entry.day}:</span>
+                              <span className="ml-1 text-neutral-800">{entry.variety}</span>
+                              {eIdx < row.entries.length - 1 && (
+                                <span
+                                  aria-hidden="true"
+                                  className="ml-2 text-[#C2363C] font-bold select-none"
+                                >
+                                  •
+                                </span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
           )}
 
           {/* Consejo editorial de cierre */}

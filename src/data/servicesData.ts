@@ -143,7 +143,7 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       'Contenidos especializados, lanzamientos, embajador de marca y alianzas.',
     fullDescription:
-      'Desarrollo de estrategias de comunicación, posicionamiento y representación relacionadas con el sector del vino. Conectamos el valor real de cada proyecto vitivinícola con audiencias exigentes, prensa y socios estratégicos.',
+      'Desarrollo de estrategias de comunicación, posicionamiento y representación relacionadas con el sector del vino. Conexión del valor real de cada proyecto vitivinícola con audiencias exigentes, prensa y socios estratégicos.',
     focusTitle: 'Líneas de acción',
     focusItems: [
       'Comunicación especializada',

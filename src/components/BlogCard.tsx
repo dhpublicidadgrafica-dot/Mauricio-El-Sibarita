@@ -16,7 +16,7 @@ export function BlogCard({ article }: BlogCardProps) {
             src={article.image}
             alt={article.imageAlt}
             darkFallback={false}
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className={`w-full h-full object-cover ${article.imagePosition || 'object-center'} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
           />
         </Link>
 
