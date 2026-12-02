@@ -45,7 +45,7 @@ export function Header() {
             : 'bg-gradient-to-b from-black/75 to-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[92px] sm:h-[100px] md:h-[112px] flex items-center justify-between gap-8">
           {/* Zona 1: Marca (logotipo oficial) */}
           <Link
             to="/"
@@ -55,7 +55,7 @@ export function Header() {
             <img
               src={siteConfig.images.logo}
               alt={siteConfig.brand.name}
-              className="h-10 sm:h-11 md:h-12 w-auto object-contain"
+              className="h-[74px] sm:h-[82px] md:h-[94px] w-auto object-contain"
             />
           </Link>
 
@@ -137,7 +137,7 @@ export function Header() {
                 <img
                   src={siteConfig.images.logo}
                   alt={siteConfig.brand.name}
-                  className="h-10 w-auto object-contain"
+                  className="h-[72px] w-auto object-contain"
                 />
               </Link>
               <button

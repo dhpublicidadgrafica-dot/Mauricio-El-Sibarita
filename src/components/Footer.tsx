@@ -21,7 +21,7 @@ export function Footer() {
               <img
                 src={siteConfig.images.logo}
                 alt={siteConfig.brand.name}
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-32 sm:h-36 md:h-40 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-white/70 leading-relaxed text-left lg:text-justify max-w-sm">

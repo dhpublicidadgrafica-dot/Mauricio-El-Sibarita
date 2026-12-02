@@ -1,5 +1,5 @@
-import brandLogo from '../assets/images/logo_mauricio_el_sibarita_nuevo.png';
-import heroImage from '../assets/images/hero_desktop_1.png';
+import brandLogo from '../assets/images/logo_mauricio_oficial_2026.png';
+import heroImage from '../assets/images/hero_slide_new_1.jpg';
 import brandCultureImage from '../assets/images/brand_culture_vineyard_1795049824778.jpg';
 import experiencesBannerImage from '../assets/images/experiences_banner_1795049828354.jpg';
 import mauricioPortraitOfficial from '../assets/images/mauricio_sobre_inicio.jpg';

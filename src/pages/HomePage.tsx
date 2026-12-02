@@ -14,7 +14,15 @@ import mauricioSobreInicio from '../assets/images/mauricio_sobre_inicio.jpg';
 import logoAsociacion from '../assets/images/logo_asociacion.png';
 
 export function HomePage() {
-  const recentArticles = loadBlogArticles().slice(0, 3);
+  const allBlogArticles = loadBlogArticles();
+  const featuredIds = ['cultura-1', 'gastronomia-3', 'enoturismo-1'];
+  const featuredSelection = featuredIds
+    .map((id) => allBlogArticles.find((article) => article.id === id))
+    .filter((article): article is (typeof allBlogArticles)[number] => Boolean(article));
+  const recentArticles =
+    allBlogArticles[0]?.id.startsWith('cms-') || featuredSelection.length < 3
+      ? allBlogArticles.slice(0, 3)
+      : featuredSelection;
   const whatsappUrl = buildWhatsAppUrl();
 
   useDocumentMeta({

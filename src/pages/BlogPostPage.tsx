@@ -75,7 +75,13 @@ export function BlogPostPage() {
     );
   }
 
-  const relatedArticles = allArticles.filter((item) => item.id !== article.id).slice(0, 3);
+  const sameCategoryArticles = allArticles.filter(
+    (item) => item.id !== article.id && item.category === article.category
+  );
+  const otherCategoryArticles = allArticles.filter(
+    (item) => item.id !== article.id && item.category !== article.category
+  );
+  const relatedArticles = [...sameCategoryArticles, ...otherCategoryArticles].slice(0, 3);
   const relatedService = servicesData.find((s) => s.slug === article.relatedServiceSlug);
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
@@ -97,7 +103,7 @@ export function BlogPostPage() {
       {/* Indicador sutil de progreso de lectura */}
       <div
         aria-hidden="true"
-        className="fixed top-16 md:top-20 left-0 right-0 z-30 h-[2px] bg-transparent pointer-events-none"
+        className="fixed top-[92px] sm:top-[100px] md:top-[112px] left-0 right-0 z-30 h-[2px] bg-transparent pointer-events-none"
       >
         <div
           className="h-full bg-[#C2363C] transition-[width] duration-100"
@@ -121,9 +127,12 @@ export function BlogPostPage() {
             delay={0.05}
             className="flex flex-wrap items-center gap-3 text-xs text-white/70 mb-4"
           >
-            <span className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#DF454C]">
+            <Link
+              to={`/blog?categoria=${encodeURIComponent(article.category)}`}
+              className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#DF454C] hover:underline"
+            >
               {article.category}
-            </span>
+            </Link>
             <span aria-hidden="true">·</span>
             <span>{article.publishedAt}</span>
             <span aria-hidden="true">·</span>
@@ -192,8 +201,72 @@ export function BlogPostPage() {
             ))}
           </div>
 
-          {/* Cita destacada editorial */}
-          {article.pullQuote && (
+          {/* Tabla editorial de maridaje (si el artículo la incluye) */}
+          {article.pairingTable && (
+            <div className="my-12">
+              {article.pairingTable.title && (
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-black mb-5">
+                  {article.pairingTable.title}
+                </h2>
+              )}
+              <div className="overflow-x-auto border border-neutral-200 rounded-lg">
+                <table className="w-full text-left border-collapse min-w-[540px]">
+                  <thead>
+                    <tr className="bg-[#C2363C] text-white">
+                      {article.pairingTable.headers.map((header) => (
+                        <th
+                          key={header}
+                          scope="col"
+                          className="py-3.5 px-4 text-xs font-semibold uppercase tracking-[0.14em] border-r border-white/15 last:border-r-0"
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200 text-sm">
+                    {article.pairingTable.rows.map(([dish, region, pairing], idx) => (
+                      <tr
+                        key={dish}
+                        className={idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50'}
+                      >
+                        <td className="py-3 px-4 font-semibold text-black border-r border-neutral-200 align-top">
+                          {dish}
+                        </td>
+                        <td className="py-3 px-4 text-neutral-700 border-r border-neutral-200 align-top">
+                          {region}
+                        </td>
+                        <td className="py-3 px-4 text-neutral-800 align-top">
+                          {pairing}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* Consejo editorial de cierre */}
+          {article.tip && (
+            <aside
+              aria-label="Consejo de Mauricio El Sibarita"
+              className="my-12 p-6 sm:p-8 bg-neutral-50 border-l-4 border-[#C2363C] border-y border-r border-neutral-200"
+            >
+              <p className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#C2363C] mb-3">
+                Consejo
+              </p>
+              <p className="font-serif italic text-xl sm:text-2xl leading-relaxed text-black mb-4">
+                {article.tip}
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 text-right">
+                Por {article.author}
+              </p>
+            </aside>
+          )}
+
+          {/* Cita destacada editorial (solo si existe y es distinta del consejo) */}
+          {article.pullQuote && article.pullQuote !== article.tip && (
             <TextReveal
               as="blockquote"
               delay={0.1}

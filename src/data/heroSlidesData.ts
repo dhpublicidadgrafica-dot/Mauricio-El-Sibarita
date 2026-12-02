@@ -1,60 +1,67 @@
-import heroDesktop1 from '../assets/images/hero_desktop_1.png';
-import heroDesktop2 from '../assets/images/hero_desktop_2.png';
-import heroDesktop3 from '../assets/images/hero_desktop_3.png';
-import heroDesktop4 from '../assets/images/hero_desktop_4.png';
-import heroMobile1 from '../assets/images/hero_mobile_1.png';
-import heroMobile2 from '../assets/images/hero_mobile_2.png';
-import heroMobile3 from '../assets/images/hero_mobile_3.png';
-import heroMobile4 from '../assets/images/hero_mobile_4.png';
+import heroSlide1 from '../assets/images/hero_slide_new_1.jpg';
+import heroSlide2 from '../assets/images/hero_slide_new_2.jpg';
+import heroSlide3 from '../assets/images/hero_slide_new_3.jpg';
+import heroSlide4 from '../assets/images/hero_slide_new_4.jpg';
+import heroSlide5 from '../assets/images/hero_slide_new_5.jpg';
+import heroSlide6 from '../assets/images/hero_slide_new_6.jpg';
+import heroSlide7 from '../assets/images/hero_slide_new_7.jpg';
 
 export interface HeroSlide {
   id: string;
-  /** Imagen optimizada para escritorio (1920x1080 / 16:9) */
-  desktopImage: string;
-  /** Imagen optimizada para móvil (1080x1920 / 9:16) */
-  mobileImage: string;
+  /** Fotografía unificada para escritorio, tablet y móvil */
+  image: string;
   alt: string;
-  desktopPosition?: string;
-  mobilePosition?: string;
+  /** Enfoque responsivo (móvil + tablet/escritorio) para encuadrar siempre al protagonista */
+  positionClass?: string;
 }
 
 /**
- * Carrusel principal del banner de inicio (4 imágenes).
- * Cada slide cuenta con fotografía independiente para escritorio (16:9) y móvil (9:16).
+ * Carrusel principal del banner de inicio.
+ * Las mismas fotografías se muestran en escritorio, tablet y móvil con encuadre adaptado.
  */
 export const HERO_AUTOPLAY_MS = 4000;
 
 export const heroSlidesData: HeroSlide[] = [
   {
     id: 'hero-slide-1',
-    desktopImage: heroDesktop1,
-    mobileImage: heroMobile1,
-    alt: 'Mauricio El Sibarita sosteniendo una copa de vino tinto en una cava rodeada de barricas de roble y estanterías iluminadas',
-    desktopPosition: 'object-[center_20%]',
-    mobilePosition: 'object-[center_18%]',
+    image: heroSlide1,
+    alt: 'Mauricio El Sibarita sosteniendo una copa de vino tinto en una cava de ladrillo con barricas de roble Reserva y Gran Reserva',
+    positionClass: 'object-[52%_20%] md:object-[center_18%]',
   },
   {
     id: 'hero-slide-2',
-    desktopImage: heroDesktop2,
-    mobileImage: heroMobile2,
+    image: heroSlide2,
     alt: 'Mauricio El Sibarita brindando con una copa de vino espumoso bajo un pupitre tradicional de botellas en bodega',
-    desktopPosition: 'object-[center_35%]',
-    mobilePosition: 'object-center',
+    positionClass: 'object-[50%_45%] md:object-[center_35%]',
   },
   {
     id: 'hero-slide-3',
-    desktopImage: heroDesktop3,
-    mobileImage: heroMobile3,
-    alt: 'Mauricio El Sibarita apreciando cuatro copas de vino espumoso, blanco, rosado y tinto junto a un candelabro en cava de piedra',
-    desktopPosition: 'object-[center_25%]',
-    mobilePosition: 'object-center',
+    image: heroSlide3,
+    alt: 'Mauricio El Sibarita apreciando una copa de vino blanco entre barricas de roble en la cava Reserva Especial',
+    positionClass: 'object-[48%_22%] md:object-[center_20%]',
   },
   {
     id: 'hero-slide-4',
-    desktopImage: heroDesktop4,
-    mobileImage: heroMobile4,
-    alt: 'Mauricio El Sibarita recorriendo un viñedo soleado entre montañas y racimos de uvas blancas',
-    desktopPosition: 'object-[center_22%]',
-    mobilePosition: 'object-[center_45%]',
+    image: heroSlide4,
+    alt: 'Mauricio El Sibarita con una copa de vino en una bóveda de piedra rodeada de cajas de madera y estanterías iluminadas',
+    positionClass: 'object-[50%_22%] md:object-[center_22%]',
+  },
+  {
+    id: 'hero-slide-5',
+    image: heroSlide5,
+    alt: 'Mauricio El Sibarita junto a barricas de Cabernet Sauvignon y cava de ladrillo iluminada sosteniendo una copa de vino tinto',
+    positionClass: 'object-[52%_20%] md:object-[center_18%]',
+  },
+  {
+    id: 'hero-slide-6',
+    image: heroSlide6,
+    alt: 'Mauricio El Sibarita en una cava dorada de espumosos brindando con copa y botella',
+    positionClass: 'object-[52%_18%] md:object-[center_18%]',
+  },
+  {
+    id: 'hero-slide-7',
+    image: heroSlide7,
+    alt: 'Mauricio El Sibarita sosteniendo una copa de vino espumoso frente a extensos viñedos y la cordillera nevada de los Andes',
+    positionClass: 'object-[52%_55%] md:object-[center_45%]',
   },
 ];

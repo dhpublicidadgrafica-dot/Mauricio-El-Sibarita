@@ -32,7 +32,7 @@ export function Hero() {
       aria-label="Presentación principal de Mauricio el Sibarita"
       className="relative min-h-screen w-full flex items-center bg-black text-white overflow-hidden"
     >
-      {/* Carrusel de imágenes cinematográficas de fondo (Escritorio + Móvil independientes) */}
+      {/* Carrusel de imágenes cinematográficas de fondo (Escritorio, Tablet y Móvil) */}
       <div className="absolute inset-0">
         {heroSlidesData.map((slide, index) => {
           const isActive = index === activeIndex;
@@ -44,26 +44,13 @@ export function Hero() {
                 isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
-              {/* Imagen para escritorio (md y superiores) */}
               <img
-                src={slide.desktopImage}
+                src={slide.image}
                 alt={isActive ? slide.alt : ''}
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-                className={`hidden md:block w-full h-full object-cover ${
-                  slide.desktopPosition || 'object-center'
-                } transition-transform duration-[4500ms] ease-out ${
-                  isActive ? 'scale-[1.03]' : 'scale-100'
-                }`}
-              />
-              {/* Imagen para móvil (menores a md) */}
-              <img
-                src={slide.mobileImage}
-                alt={isActive ? slide.alt : ''}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                className={`block md:hidden w-full h-full object-cover ${
-                  slide.mobilePosition || 'object-center'
+                className={`w-full h-full object-cover ${
+                  slide.positionClass || 'object-center'
                 } transition-transform duration-[4500ms] ease-out ${
                   isActive ? 'scale-[1.03]' : 'scale-100'
                 }`}
