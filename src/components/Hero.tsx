@@ -2,12 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
-import { HERO_AUTOPLAY_MS, heroSlidesData } from '../data/heroSlidesData';
+import { HERO_AUTOPLAY_MS } from '../data/heroSlidesData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedHeroSlides } from '../i18n/youtubeTranslations';
 
 export function Hero() {
+  const { language, t } = useLanguage();
+  const slides = getLocalizedHeroSlides(language);
   const [activeIndex, setActiveIndex] = useState(0);
-  const totalSlides = heroSlidesData.length;
+  const totalSlides = slides.length;
 
   const goToNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % totalSlides);
@@ -29,12 +32,12 @@ export function Hero() {
 
   return (
     <section
-      aria-label="Presentación principal de Mauricio el Sibarita"
+      aria-label={t.hero.sectionAria}
       className="relative min-h-screen w-full flex items-center bg-black text-white overflow-hidden"
     >
       {/* Carrusel de imágenes cinematográficas de fondo (Escritorio, Tablet y Móvil) */}
       <div className="absolute inset-0">
-        {heroSlidesData.map((slide, index) => {
+        {slides.map((slide, index) => {
           const isActive = index === activeIndex;
           return (
             <div
@@ -72,7 +75,7 @@ export function Hero() {
           <button
             type="button"
             onClick={goToPrev}
-            aria-label="Imagen anterior del banner"
+            aria-label={t.hero.prevSlideAria}
             className="absolute left-2.5 sm:left-5 lg:left-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-black/45 hover:bg-[#C2363C] text-white border border-white/25 hover:border-[#C2363C] backdrop-blur-xs cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -81,7 +84,7 @@ export function Hero() {
           <button
             type="button"
             onClick={goToNext}
-            aria-label="Siguiente imagen del banner"
+            aria-label={t.hero.nextSlideAria}
             className="absolute right-2.5 sm:right-5 lg:right-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-black/45 hover:bg-[#C2363C] text-white border border-white/25 hover:border-[#C2363C] backdrop-blur-xs cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -98,7 +101,7 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] tracking-tight text-white text-center md:text-left mb-6"
           >
-            “{siteConfig.brand.heroQuote}”
+            “{t.brand.heroQuote}”
           </motion.h1>
 
           <motion.p
@@ -107,7 +110,7 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="font-sans text-base sm:text-lg text-white/85 leading-relaxed text-center md:text-justify max-w-2xl mx-auto md:mx-0 mb-10"
           >
-            {siteConfig.brand.heroSubcopy}
+            {t.brand.heroSubcopy}
           </motion.p>
 
           <motion.div
@@ -120,7 +123,7 @@ export function Hero() {
               to="/servicios"
               className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>DESCUBRE MIS SERVICIOS</span>
+              <span>{t.hero.primaryCta}</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </Link>
 
@@ -128,7 +131,7 @@ export function Hero() {
               to="/sobre-mi"
               className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 rounded-lg bg-transparent hover:bg-white hover:text-black text-white border border-white/45 hover:border-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C]"
             >
-              CONOCE MI HISTORIA
+              {t.hero.secondaryCta}
             </Link>
           </motion.div>
         </div>
@@ -138,10 +141,10 @@ export function Hero() {
       {totalSlides > 1 && (
         <div
           role="tablist"
-          aria-label="Seleccionar imagen de fondo"
+          aria-label={t.hero.selectSlideAria}
           className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5"
         >
-          {heroSlidesData.map((slide, index) => {
+          {slides.map((slide, index) => {
             const isActive = index === activeIndex;
             return (
               <button
@@ -149,7 +152,9 @@ export function Hero() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Ir a la imagen ${index + 1} de ${totalSlides}`}
+                aria-label={t.hero.goToSlideAria
+                  .replace('{index}', String(index + 1))
+                  .replace('{total}', String(totalSlides))}
                 onClick={() => setActiveIndex(index)}
                 className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   isActive

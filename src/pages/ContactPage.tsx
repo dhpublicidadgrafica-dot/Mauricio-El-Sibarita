@@ -2,19 +2,21 @@ import { useSearchParams } from 'react-router-dom';
 import { Mail, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ContactForm } from '../components/ContactForm';
 import { SocialLinks } from '../components/SocialLinks';
 import { WhatsAppButton } from '../components/WhatsAppButton';
 import { TextReveal } from '../components/TextReveal';
 
 export function ContactPage() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const initialServiceSlug = searchParams.get('servicio') || '';
+  const whatsappUrl = buildWhatsAppUrl(t.brand.defaultWhatsAppMessage);
 
   useDocumentMeta({
-    title: 'Contacto | MAURICIO EL SIBARITA',
-    description:
-      'Conversa con Mauricio el Sibarita sobre consultoría de vinos, formación, catas privadas, turismo enológico y experiencias corporativas.',
+    title: t.contactPage.metaTitle,
+    description: t.contactPage.metaDescription,
   });
 
   return (
@@ -28,7 +30,7 @@ export function ContactPage() {
             delay={0.05}
             className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
-            Contacto directo
+            {t.contactPage.eyebrow}
           </TextReveal>
           <TextReveal
             as="h1"
@@ -36,7 +38,7 @@ export function ContactPage() {
             delay={0.12}
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white max-w-4xl mx-auto md:mx-0 mb-6"
           >
-            HABLEMOS DEL FASCINANTE MUNDO DEL VINO
+            {t.contactPage.heading}
           </TextReveal>
           <TextReveal
             as="p"
@@ -44,8 +46,7 @@ export function ContactPage() {
             delay={0.22}
             className="text-base sm:text-lg text-white/80 leading-relaxed text-center md:text-justify max-w-2xl mx-auto md:mx-0"
           >
-            Cada proyecto comienza con una conversación. Cuéntame qué tienes en mente y
-            encontremos juntos la mejor manera de hacerlo realidad.
+            {t.contactPage.intro}
           </TextReveal>
         </div>
       </section>
@@ -59,10 +60,10 @@ export function ContactPage() {
               <div className="p-8 bg-black text-white space-y-7 text-center md:text-left">
                 <TextReveal delay={0.08}>
                   <p className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-2">
-                    Canales oficiales
+                    {t.contactPage.channelsEyebrow}
                   </p>
                   <h2 className="font-serif text-3xl font-normal text-white">
-                    Atención personalizada
+                    {t.contactPage.channelsHeading}
                   </h2>
                 </TextReveal>
 
@@ -71,7 +72,7 @@ export function ContactPage() {
                     <Mail className="w-5 h-5 text-[#C2363C] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <p className="text-xs uppercase tracking-[0.16em] text-white/55 mb-1">
-                        Correo electrónico
+                        {t.contactPage.emailLabel}
                       </p>
                       <a
                         href={`mailto:${siteConfig.contact.corporateEmail}`}
@@ -81,7 +82,7 @@ export function ContactPage() {
                       </a>
                       {siteConfig.contact.isEmailPlaceholder && (
                         <p className="text-[11px] text-white/50 mt-1">
-                          Marcador provisional editable en configuración central.
+                          {t.contactPage.emailPlaceholderNote}
                         </p>
                       )}
                     </div>
@@ -94,11 +95,11 @@ export function ContactPage() {
                     />
                     <div>
                       <p className="text-xs uppercase tracking-[0.16em] text-white/55 mb-1">
-                        WhatsApp
+                        {t.contactPage.whatsappLabel}
                       </p>
-                      {buildWhatsAppUrl() ? (
+                      {whatsappUrl ? (
                         <a
-                          href={buildWhatsAppUrl()!}
+                          href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-white hover:text-[#C2363C] transition-colors tabular-nums"
@@ -107,7 +108,7 @@ export function ContactPage() {
                         </a>
                       ) : (
                         <p className="text-white/85">
-                          {siteConfig.contact.whatsappDisplayPlaceholder}
+                          {t.brand.whatsappDisplayPlaceholder}
                         </p>
                       )}
                     </div>
@@ -116,7 +117,7 @@ export function ContactPage() {
 
                 <div className="pt-2 flex justify-center md:justify-start">
                   <WhatsAppButton
-                    label="ESCRIBIR POR WHATSAPP"
+                    label={t.contactPage.whatsappButtonLabel}
                     variant="primary"
                   />
                 </div>
@@ -124,11 +125,10 @@ export function ContactPage() {
 
               <div className="p-8 border border-neutral-200 space-y-4 text-center md:text-left">
                 <h3 className="font-serif text-2xl font-normal text-black">
-                  Redes sociales oficiales
+                  {t.contactPage.socialsHeading}
                 </h3>
                 <p className="text-sm text-neutral-600 leading-relaxed text-center md:text-justify">
-                  Sigue las actualizaciones, reflexiones y experiencias alrededor de la cultura del
-                  vino.
+                  {t.contactPage.socialsBody}
                 </p>
                 <SocialLinks variant="light" showLabels size="compact" />
               </div>
@@ -142,11 +142,10 @@ export function ContactPage() {
                   delay={0.08}
                   className="font-serif text-3xl sm:text-4xl font-normal text-black mb-2"
                 >
-                  Envíanos tu consulta
+                  {t.contactPage.formHeading}
                 </TextReveal>
                 <TextReveal as="p" delay={0.16} className="text-sm text-neutral-600 text-center md:text-justify">
-                  Completa el formulario con los detalles de tu solicitud. Todos los campos marcados
-                  con * son obligatorios.
+                  {t.contactPage.formSubtitle}
                 </TextReveal>
               </div>
               <ContactForm initialServiceSlug={initialServiceSlug} />

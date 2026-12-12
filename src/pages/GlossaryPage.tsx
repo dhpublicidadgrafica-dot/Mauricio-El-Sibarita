@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, Search, X } from 'lucide-react';
-import { glossaryTerms, type GlossaryTerm } from '../data/glossaryData';
+import type { GlossaryTerm } from '../data/glossaryData';
 import { siteConfig } from '../config/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedGlossaryTerms } from '../i18n/glossaryTranslations';
 import { EditorialImage } from '../components/EditorialImage';
 import { TextReveal } from '../components/TextReveal';
 
@@ -10,20 +12,28 @@ const GLOSSARY_PDF_DOWNLOAD_URL =
   'https://drive.google.com/uc?export=download&id=1jolm98uxt-CLtKlnEcxX93ab0c3CKcOP';
 
 export function GlossaryPage() {
+  const { language, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLetter, setSelectedLetter] = useState<string>('Todas');
 
   useDocumentMeta({
-    title: 'Glosario Sibarita | MAURICIO EL SIBARITA',
-    description:
-      'Glosario Sibarita: 210 palabras y conceptos esenciales del mundo del vino explicados con rigor, claridad y lenguaje cercano de la A a la Z.',
+    title: t.glossaryPage.metaTitle,
+    description: t.glossaryPage.metaDescription,
     ogImage: siteConfig.images.glossaryHeader,
   });
 
+  const localizedTerms = useMemo(() => getLocalizedGlossaryTerms(language), [language]);
+
   const availableLetters = useMemo(() => {
-    const letters = Array.from(new Set(glossaryTerms.map((item) => item.letter)));
-    return letters.sort((a, b) => a.localeCompare(b, 'es'));
-  }, []);
+    const letters = Array.from(new Set(localizedTerms.map((item) => item.letter)));
+    return letters.sort((a, b) => a.localeCompare(b, language));
+  }, [localizedTerms, language]);
+
+  useEffect(() => {
+    if (selectedLetter !== 'Todas' && !availableLetters.includes(selectedLetter)) {
+      setSelectedLetter('Todas');
+    }
+  }, [availableLetters, selectedLetter]);
 
   const filteredTerms = useMemo(() => {
     const normalizedQuery = searchQuery
@@ -32,7 +42,7 @@ export function GlossaryPage() {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
 
-    return glossaryTerms.filter((item) => {
+    return localizedTerms.filter((item) => {
       if (selectedLetter !== 'Todas' && item.letter !== selectedLetter) {
         return false;
       }
@@ -45,7 +55,7 @@ export function GlossaryPage() {
         .replace(/[\u0300-\u036f]/g, '');
       return haystack.includes(normalizedQuery);
     });
-  }, [searchQuery, selectedLetter]);
+  }, [localizedTerms, searchQuery, selectedLetter]);
 
   const groupedByLetter = useMemo(() => {
     const groups = new Map<string, GlossaryTerm[]>();
@@ -54,8 +64,8 @@ export function GlossaryPage() {
       list.push(item);
       groups.set(item.letter, list);
     }
-    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b, 'es'));
-  }, [filteredTerms]);
+    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b, language));
+  }, [filteredTerms, language]);
 
   const hasActiveFilters = searchQuery.trim().length > 0 || selectedLetter !== 'Todas';
 
@@ -71,7 +81,7 @@ export function GlossaryPage() {
         <div className="absolute inset-0">
           <EditorialImage
             src={siteConfig.images.glossaryHeader}
-            alt="Barricas de roble, copa de vino tinto, corcho de Mauricio El Sibarita y letras iluminadas del glosario"
+            alt={t.glossaryPage.headerImgAlt}
             priority
             className="w-full h-full object-cover object-[center_60%]"
           />
@@ -92,7 +102,7 @@ export function GlossaryPage() {
             delay={0.05}
             className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
-            Lenguaje del vino
+            {t.glossaryPage.eyebrow}
           </TextReveal>
           <TextReveal
             as="h1"
@@ -100,7 +110,7 @@ export function GlossaryPage() {
             delay={0.12}
             className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-white max-w-4xl mb-6"
           >
-            GLOSARIO SIBARITA
+            {t.glossaryPage.heading}
           </TextReveal>
           <TextReveal
             as="p"
@@ -108,7 +118,7 @@ export function GlossaryPage() {
             delay={0.22}
             className="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl"
           >
-            Las palabras que todo amante del vino debe conocer
+            {t.glossaryPage.subtitle}
           </TextReveal>
           <TextReveal immediate delay={0.3} y={14} className="mt-8">
             <a
@@ -119,7 +129,7 @@ export function GlossaryPage() {
               className="inline-flex items-center justify-center gap-2.5 min-h-[46px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
             >
               <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>DESCARGAR GLOSARIO</span>
+              <span>{t.glossaryPage.downloadCta}</span>
             </a>
           </TextReveal>
         </div>
@@ -136,35 +146,22 @@ export function GlossaryPage() {
                 delay={0.05}
                 className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C]"
               >
-                Presentación
+                {t.glossaryPage.presentationEyebrow}
               </TextReveal>
               <TextReveal
                 as="h2"
                 delay={0.12}
                 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.14] text-black"
               >
-                Bienvenidos al universo sibarita del vino
+                {t.glossaryPage.presentationHeading}
               </TextReveal>
               <TextReveal
                 delay={0.2}
                 className="space-y-4 text-base text-neutral-700 leading-[1.8] text-justify max-w-2xl"
               >
-                <p>
-                  El vino tiene su propio lenguaje. Está hecho de palabras que nacen en el viñedo,
-                  se transforman en la bodega y cobran sentido cuando llegan a la copa. Algunas
-                  describen procesos técnicos; otras, aromas, sabores, territorios, tradiciones y
-                  momentos.
-                </p>
-                <p>
-                  Este diccionario reúne términos esenciales y especializados de la cultura
-                  vinícola, explicados con rigor, claridad y un lenguaje cercano. Su propósito no es
-                  convertir la conversación sobre vino en una clase complicada, sino ofrecer
-                  herramientas para comprender mejor cada botella y disfrutarla con mayor criterio.
-                </p>
-                <p className="font-medium text-black">
-                  Una invitación: recorre el alfabeto, descubre palabras nuevas y recuerda que
-                  conocer el vino también es una forma de descorchar ideas.
-                </p>
+                <p>{t.glossaryPage.presentationP1}</p>
+                <p>{t.glossaryPage.presentationP2}</p>
+                <p className="font-medium text-black">{t.glossaryPage.presentationP3}</p>
               </TextReveal>
             </div>
 
@@ -172,32 +169,28 @@ export function GlossaryPage() {
             <aside className="lg:col-span-5 bg-neutral-50 border border-neutral-200 p-7 sm:p-9 space-y-7">
               <TextReveal delay={0.1} className="space-y-2.5">
                 <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#C2363C]">
-                  CÓMO USAR ESTE DICCIONARIO
+                  {t.glossaryPage.howToUseHeading}
                 </h3>
                 <p className="text-sm text-neutral-700 leading-relaxed text-justify">
-                  Los términos están organizados alfabéticamente. Algunas palabras incluyen
-                  equivalencias en otros idiomas o precisiones regionales. Cuando una palabra tiene
-                  distintos significados según el país o la normativa, se indica expresamente: en el
-                  mundo del vino, el contexto importa.
+                  {t.glossaryPage.howToUseBody}
                 </p>
               </TextReveal>
 
               <TextReveal delay={0.18} className="pt-6 border-t border-neutral-200 space-y-2.5">
                 <h3 className="font-serif text-2xl font-normal text-black">
-                  El alfabeto del vino
+                  {t.glossaryPage.alphabetHeading}
                 </h3>
                 <p className="text-sm text-neutral-700 leading-relaxed text-justify">
-                  Una ruta de consulta rápida donde cada letra abre la puerta a conceptos de
-                  viticultura, elaboración, cata, servicio y cultura vinícola.
+                  {t.glossaryPage.alphabetBody}
                 </p>
               </TextReveal>
 
               <TextReveal delay={0.26} className="pt-6 border-t border-neutral-200">
                 <p className="text-xs text-neutral-600 leading-relaxed text-justify">
-                  <span className="font-semibold text-black">Nota editorial:</span> se incluyen
-                  términos internacionales y palabras cuyo uso puede variar entre regiones. Las
-                  definiciones son orientativas y no sustituyen los reglamentos de cada denominación
-                  de origen.
+                  <span className="font-semibold text-black">
+                    {t.glossaryPage.editorialNoteLabel}
+                  </span>{' '}
+                  {t.glossaryPage.editorialNoteBody}
                 </p>
               </TextReveal>
             </aside>
@@ -212,7 +205,7 @@ export function GlossaryPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="relative w-full md:max-w-lg">
                 <label htmlFor="glossary-search" className="sr-only">
-                  Buscar término en el glosario
+                  {t.glossaryPage.searchLabel}
                 </label>
                 <Search
                   className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -223,14 +216,14 @@ export function GlossaryPage() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar palabra o significado (ej. barrica, terroir, bâtonnage)..."
+                  placeholder={t.glossaryPage.searchPlaceholder}
                   className="w-full min-h-[46px] pl-11 pr-10 py-2.5 bg-white border border-neutral-300 focus:border-black focus:outline-none text-sm text-black placeholder:text-neutral-400 transition-colors"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    aria-label="Limpiar búsqueda"
+                    aria-label={t.glossaryPage.clearSearchAria}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-neutral-500 hover:text-black cursor-pointer"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
@@ -241,7 +234,9 @@ export function GlossaryPage() {
               <div className="flex items-center gap-4 text-xs text-neutral-500 shrink-0">
                 <span className="tabular-nums">
                   {filteredTerms.length}{' '}
-                  {filteredTerms.length === 1 ? 'término encontrado' : 'términos disponibles'}
+                  {filteredTerms.length === 1
+                    ? t.glossaryPage.termSingular
+                    : t.glossaryPage.termPlural}
                 </span>
                 {hasActiveFilters && (
                   <>
@@ -251,7 +246,7 @@ export function GlossaryPage() {
                       onClick={handleResetFilters}
                       className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C2363C] hover:text-black cursor-pointer transition-colors"
                     >
-                      Limpiar filtros
+                      {t.glossaryPage.clearFilters}
                     </button>
                   </>
                 )}
@@ -262,7 +257,7 @@ export function GlossaryPage() {
             <div
               className="flex flex-wrap items-center gap-1.5"
               role="group"
-              aria-label="Filtrar por letra inicial"
+              aria-label={t.glossaryPage.filterByLetterAria}
             >
               <button
                 type="button"
@@ -299,18 +294,17 @@ export function GlossaryPage() {
           {groupedByLetter.length === 0 ? (
             <div className="py-20 text-center border-b border-neutral-200">
               <p className="font-serif text-3xl text-black mb-3">
-                No encontramos términos con ese criterio.
+                {t.glossaryPage.emptyHeading}
               </p>
               <p className="text-sm text-neutral-600 mb-7 max-w-md mx-auto">
-                Intenta con otra palabra clave o restablece los filtros para explorar el glosario
-                completo de la A a la Z.
+                {t.glossaryPage.emptyBody}
               </p>
               <button
                 type="button"
                 onClick={handleResetFilters}
                 className="min-h-[44px] px-7 py-2.5 rounded-lg bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer transition-colors"
               >
-                VER TODO EL GLOSARIO
+                {t.glossaryPage.emptyCta}
               </button>
             </div>
           ) : (
@@ -324,10 +318,13 @@ export function GlossaryPage() {
                     </div>
                     <div className="flex-1 bg-black text-white px-5 sm:px-6 py-3 flex items-center justify-between gap-4">
                       <h2 className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-white">
-                        LETRA {letter}
+                        {t.glossaryPage.letterPrefix} {letter}
                       </h2>
                       <span className="font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/75 tabular-nums whitespace-nowrap">
-                        {items.length} {items.length === 1 ? 'término' : 'términos'}
+                        {items.length}{' '}
+                        {items.length === 1
+                          ? t.glossaryPage.itemSingular
+                          : t.glossaryPage.itemPlural}
                       </span>
                     </div>
                   </div>
@@ -363,21 +360,21 @@ export function GlossaryPage() {
             delay={0.06}
             className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[0.04em] leading-[1.15] text-black mb-5"
           >
-            EL VINO NO SE TERMINA DE DESCUBRIR
+            {t.glossaryPage.closingHeading}
           </TextReveal>
           <TextReveal
             as="p"
             delay={0.14}
             className="font-serif italic text-xl sm:text-2xl text-neutral-700 leading-relaxed mb-10"
           >
-            Cada botella cuenta una historia, cada palabra nos ayuda a comprenderla
+            {t.glossaryPage.closingSubheading}
           </TextReveal>
           <TextReveal delay={0.22} className="space-y-2 pt-8 border-t border-neutral-200">
             <p className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-black">
               MAURICIO EL SIBARITA
             </p>
             <p className="font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#C2363C]">
-              &ldquo;TOMAR VINO AYUDA A DESCORCHAR IDEAS&rdquo;
+              {t.glossaryPage.closingMotto}
             </p>
           </TextReveal>
         </div>

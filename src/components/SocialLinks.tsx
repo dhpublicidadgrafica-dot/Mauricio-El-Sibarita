@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Instagram, Facebook, Youtube } from 'lucide-react';
 import { siteConfig, type SocialProfileConfig } from '../config/siteConfig';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface SocialLinksProps {
   variant?: 'light' | 'dark';
@@ -26,7 +27,8 @@ export function SocialLinks({
   size = 'default',
   className = '',
 }: SocialLinksProps) {
-  const [pendingNotice, setPendingNotice] = useState<string | null>(null);
+  const { t } = useLanguage();
+  const [pendingProfile, setPendingProfile] = useState<SocialProfileConfig | null>(null);
 
   const isCompact = size === 'compact';
 
@@ -45,9 +47,7 @@ export function SocialLinks({
     : 'text-xs font-medium tracking-[0.14em] uppercase whitespace-nowrap';
 
   const handleUnconfiguredClick = (profile: SocialProfileConfig) => {
-    setPendingNotice(
-      `Perfil oficial de ${profile.label} pendiente de configurar en siteConfig.ts (${profile.handlePlaceholder}).`
-    );
+    setPendingProfile(profile);
   };
 
   return (
@@ -64,7 +64,7 @@ export function SocialLinks({
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${profile.label} oficial de ${siteConfig.brand.shortName}`}
+                aria-label={`${profile.label} ${t.social.officialSuffix} ${siteConfig.brand.shortName}`}
                 className={`inline-flex items-center justify-center ${itemSizeClass} border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${baseColor}`}
               >
                 <Icon className={iconSizeClass} strokeWidth={1.6} aria-hidden="true" />
@@ -78,7 +78,7 @@ export function SocialLinks({
               key={profile.id}
               type="button"
               onClick={() => handleUnconfiguredClick(profile)}
-              aria-label={`${profile.label} (configurable)`}
+              aria-label={`${profile.label} ${t.social.configurableSuffix}`}
               title={`${profile.label}: ${profile.handlePlaceholder}`}
               className={`inline-flex items-center justify-center cursor-pointer ${itemSizeClass} border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2363C] ${baseColor}`}
             >
@@ -89,14 +89,16 @@ export function SocialLinks({
         })}
       </div>
 
-      {pendingNotice && (
+      {pendingProfile && (
         <p
           role="status"
           className={`mt-3 text-xs leading-relaxed ${
             variant === 'dark' ? 'text-white/70' : 'text-neutral-600'
           }`}
         >
-          {pendingNotice}
+          {t.social.pendingNoticeTemplate
+            .replace('{label}', pendingProfile.label)
+            .replace('{handle}', pendingProfile.handlePlaceholder)}
         </p>
       )}
     </div>

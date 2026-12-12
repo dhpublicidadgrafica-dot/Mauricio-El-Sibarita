@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
 import { TextReveal } from '../components/TextReveal';
 
 export function NotFoundPage() {
+  const { t } = useLanguage();
+
   useDocumentMeta({
-    title: `Página no encontrada | ${siteConfig.brand.name}`,
-    description: 'La página solicitada no existe o ha sido trasladada dentro de Mauricio el Sibarita.',
+    title: `${t.notFoundPage.metaTitle} | ${siteConfig.brand.name}`,
+    description: t.notFoundPage.metaDescription,
   });
 
   return (
@@ -19,7 +22,7 @@ export function NotFoundPage() {
           delay={0.05}
           className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.24em] text-[#DF454C] tabular-nums mb-4"
         >
-          Error 404
+          {t.notFoundPage.eyebrow}
         </TextReveal>
         <TextReveal
           as="h1"
@@ -27,7 +30,7 @@ export function NotFoundPage() {
           delay={0.12}
           className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-white mb-6"
         >
-          Esta copa aún no ha sido servida
+          {t.notFoundPage.heading}
         </TextReveal>
         <TextReveal
           as="p"
@@ -35,8 +38,7 @@ export function NotFoundPage() {
           delay={0.22}
           className="text-base text-white/75 leading-relaxed mb-10 max-w-lg mx-auto"
         >
-          La dirección que buscas no se encuentra disponible. Te invitamos a regresar al inicio o
-          explorar nuestras líneas de servicio alrededor de la cultura del vino.
+          {t.notFoundPage.body}
         </TextReveal>
         <TextReveal
           immediate
@@ -49,13 +51,13 @@ export function NotFoundPage() {
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>VOLVER AL INICIO</span>
+            <span>{t.notFoundPage.backHomeCta}</span>
           </Link>
           <Link
             to="/servicios"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3 rounded-lg border border-white/35 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors"
           >
-            <span>VER SERVICIOS</span>
+            <span>{t.notFoundPage.viewServicesCta}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </TextReveal>

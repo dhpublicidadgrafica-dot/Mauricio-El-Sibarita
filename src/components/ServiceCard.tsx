@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { ServiceItem } from '../data/servicesData';
+import { useLanguage } from '../i18n/LanguageContext';
 import { EditorialImage } from './EditorialImage';
 
 interface ServiceCardProps {
@@ -9,6 +10,7 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ service, theme = 'dark' }: ServiceCardProps) {
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
 
   return (
@@ -63,7 +65,7 @@ export function ServiceCard({ service, theme = 'dark' }: ServiceCardProps) {
               : 'text-black hover:text-[#C2363C]'
           }`}
         >
-          <span>CONOCER MÁS</span>
+          <span>{t.serviceCard.learnMore}</span>
           <ArrowRight
             className="w-4 h-4 text-[#C2363C] transition-transform duration-200 group-hover:translate-x-1"
             strokeWidth={1.75}

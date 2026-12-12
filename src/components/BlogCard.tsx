@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { BlogArticle } from '../data/blogData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedCategoryLabel } from '../i18n/blogTranslations';
 import { EditorialImage } from './EditorialImage';
 
 interface BlogCardProps {
@@ -8,6 +10,8 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ article }: BlogCardProps) {
+  const { language, t } = useLanguage();
+
   return (
     <article className="group flex flex-col justify-between bg-white border border-neutral-200 hover:border-black/40 transition-colors duration-200">
       <div>
@@ -24,10 +28,8 @@ export function BlogCard({ article }: BlogCardProps) {
           {/* Metadatos editoriales sin cápsulas ni pills */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs text-neutral-500 mb-3">
             <span className="font-medium uppercase tracking-[0.14em] text-[#C2363C]">
-              {article.category}
+              {getLocalizedCategoryLabel(article.category, language)}
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{article.publishedAt}</span>
           </div>
 
           <h3 className="font-serif text-2xl font-medium leading-snug text-black mb-3">
@@ -52,7 +54,7 @@ export function BlogCard({ article }: BlogCardProps) {
           to={`/blog/${article.slug}`}
           className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-black hover:text-[#C2363C] whitespace-nowrap shrink-0 transition-colors duration-200"
         >
-          <span>LEER ARTÍCULO</span>
+          <span>{t.blogPage.readArticleCta}</span>
           <ArrowRight
             className="w-3.5 h-3.5 text-[#C2363C] transition-transform duration-200 group-hover:translate-x-1"
             strokeWidth={1.75}

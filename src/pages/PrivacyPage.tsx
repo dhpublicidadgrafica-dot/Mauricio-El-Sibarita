@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
 import { TextReveal } from '../components/TextReveal';
 
 export function PrivacyPage() {
+  const { t } = useLanguage();
+
   useDocumentMeta({
-    title: `Política de Privacidad | ${siteConfig.brand.name}`,
-    description: `Información sobre el tratamiento de datos personales y privacidad en el sitio web oficial de ${siteConfig.brand.shortName}.`,
+    title: `${t.privacyPage.metaTitle} | ${siteConfig.brand.name}`,
+    description: `${t.privacyPage.metaDescriptionPrefix} ${siteConfig.brand.shortName}.`,
   });
 
   return (
@@ -20,7 +23,7 @@ export function PrivacyPage() {
             delay={0.05}
             className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#DF454C] mb-4"
           >
-            Información legal
+            {t.privacyPage.eyebrow}
           </TextReveal>
           <TextReveal
             as="h1"
@@ -28,7 +31,7 @@ export function PrivacyPage() {
             delay={0.14}
             className="font-serif text-4xl sm:text-5xl font-normal text-white"
           >
-            Política de Privacidad
+            {t.privacyPage.heading}
           </TextReveal>
         </div>
       </section>
@@ -36,38 +39,31 @@ export function PrivacyPage() {
       <section className="bg-white text-black py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-base text-neutral-700 leading-relaxed text-justify">
           <p className="text-xs uppercase tracking-[0.16em] text-[#C2363C] font-semibold">
-            Política vigente de tratamiento de datos personales
+            {t.privacyPage.policyLead}
           </p>
 
           <TextReveal delay={0.08} className="space-y-3">
             <h2 className="font-serif text-2xl sm:text-3xl text-black">
-              1. Responsable del tratamiento
+              {t.privacyPage.section1Heading}
             </h2>
             <p>
-              {siteConfig.brand.name} trata los datos personales proporcionados a través de los
-              formularios de contacto exclusivamente para atender consultas sobre consultoría,
-              formación, catas, turismo enológico y servicios profesionales.
+              {siteConfig.brand.name} {t.privacyPage.section1Body}
             </p>
           </TextReveal>
 
           <TextReveal delay={0.14} className="space-y-3">
             <h2 className="font-serif text-2xl sm:text-3xl text-black">
-              2. Finalidad y conservación
+              {t.privacyPage.section2Heading}
             </h2>
-            <p>
-              La información suministrada (nombre, correo electrónico, teléfono, empresa y mensaje)
-              se utiliza únicamente para responder solicitudes de información y coordinar propuestas
-              de colaboración, sin ceder datos a terceros ajenos al servicio solicitado.
-            </p>
+            <p>{t.privacyPage.section2Body}</p>
           </TextReveal>
 
           <TextReveal delay={0.2} className="space-y-3">
             <h2 className="font-serif text-2xl sm:text-3xl text-black">
-              3. Derechos de los titulares
+              {t.privacyPage.section3Heading}
             </h2>
             <p>
-              Puedes solicitar el acceso, rectificación o eliminación de tus datos escribiendo al
-              correo corporativo configurado: {siteConfig.contact.corporateEmail}.
+              {t.privacyPage.section3Body} {siteConfig.contact.corporateEmail}.
             </p>
           </TextReveal>
 
@@ -77,7 +73,7 @@ export function PrivacyPage() {
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:text-[#C2363C] transition-colors"
             >
               <ArrowLeft className="w-4 h-4 text-[#C2363C]" aria-hidden="true" />
-              <span>VOLVER AL INICIO</span>
+              <span>{t.privacyPage.backHomeCta}</span>
             </Link>
           </div>
         </div>

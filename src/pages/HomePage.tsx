@@ -1,9 +1,11 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
-import { servicesData } from '../data/servicesData';
-import { loadBlogArticles } from '../data/blogData';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedServices } from '../i18n/servicesTranslations';
+import { getLocalizedBlogArticles } from '../i18n/blogTranslations';
 import { Hero } from '../components/Hero';
 import { EditorialImage } from '../components/EditorialImage';
 import { ServiceCard } from '../components/ServiceCard';
@@ -14,7 +16,9 @@ import mauricioSobreInicio from '../assets/images/mauricio_sobre_inicio.jpg';
 import logoAsociacion from '../assets/images/logo_asociacion.png';
 
 export function HomePage() {
-  const allBlogArticles = loadBlogArticles();
+  const { language, t } = useLanguage();
+  const services = useMemo(() => getLocalizedServices(language), [language]);
+  const allBlogArticles = useMemo(() => getLocalizedBlogArticles(language), [language]);
   const featuredIds = ['cultura-1', 'gastronomia-3', 'enoturismo-1'];
   const featuredSelection = featuredIds
     .map((id) => allBlogArticles.find((article) => article.id === id))
@@ -23,19 +27,18 @@ export function HomePage() {
     allBlogArticles[0]?.id.startsWith('cms-') || featuredSelection.length < 3
       ? allBlogArticles.slice(0, 3)
       : featuredSelection;
-  const whatsappUrl = buildWhatsAppUrl();
+  const whatsappUrl = buildWhatsAppUrl(t.brand.defaultWhatsAppMessage);
 
   useDocumentMeta({
-    title: 'MAURICIO EL SIBARITA | Cultura del Vino, Consultoría y Experiencias',
-    description:
-      'Descubre el fascinante mundo del vino con Mauricio el Sibarita: consultoría profesional, formación enológica, catas privadas, turismo enológico y servicio del vino.',
+    title: t.home.metaTitle,
+    description: t.home.metaDescription,
     ogImage: siteConfig.images.hero,
     schema: {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: siteConfig.brand.name,
-      description: siteConfig.brand.heroSubcopy,
-      areaServed: 'Internacional',
+      description: t.brand.heroSubcopy,
+      areaServed: t.home.schemaAreaServed,
     },
   });
 
@@ -52,7 +55,7 @@ export function HomePage() {
               <div className="h-full min-h-[340px] lg:min-h-[480px] overflow-hidden bg-neutral-100">
                 <EditorialImage
                   src={siteConfig.images.brandCulture}
-                  alt="Viñedos europeos en ladera iluminados por la luz dorada del amanecer"
+                  alt={t.home.brandCultureImgAlt}
                   darkFallback={false}
                   className="w-full h-full object-cover"
                 />
@@ -65,31 +68,23 @@ export function HomePage() {
                 delay={0.05}
                 className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-4"
               >
-                Identidad y propósito
+                {t.home.identityEyebrow}
               </TextReveal>
               <TextReveal
                 as="h2"
                 delay={0.12}
                 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.15] text-black mb-6"
               >
-                MÁS QUE VINO, UNA CULTURA
+                {t.home.identityHeading}
               </TextReveal>
               <TextReveal
                 as="p"
                 delay={0.2}
                 className="text-base sm:text-lg text-neutral-700 leading-relaxed text-justify mb-8 whitespace-pre-line"
               >
-                {`Más que hablar de vinos, se trata de contar historias, descubrir territorios, compartir experiencias y acercar la cultura del vino a las personas.
-
-Soy Mauricio Tamayo, sommelier colombiano, comunicador, escritor y apasionado por el fascinante universo del vino.
-
-Desde 2007 he construido una trayectoria dedicada a explorar, estudiar, comunicar, viajar por el mundo de los viñedos y compartir la cultura vitivinícola, conectando personas, experiencias y conocimientos alrededor de una pasión que no conoce fronteras.
-
-Desde Colombia para el mundo, una mirada latinoamericana para descubrir, comprender y disfrutar el vino.
-
-`}
+                {t.home.identityBody}
                 <strong className="font-bold text-black">
-                  TOMAR VINO AYUDA A DESCORCHAR IDEAS
+                  {t.home.identityMotto}
                 </strong>
               </TextReveal>
               <TextReveal
@@ -101,7 +96,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                   to="/sobre-mi"
                   className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:text-[#C2363C] transition-colors"
                 >
-                  <span>CONOCE MI HISTORIA</span>
+                  <span>{t.home.identityCta}</span>
                   <ArrowRight className="w-4 h-4 text-[#C2363C]" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </TextReveal>
@@ -120,27 +115,27 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 delay={0.05}
                 className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-3"
               >
-                Servicios especializados
+                {t.home.servicesEyebrow}
               </TextReveal>
               <TextReveal
                 as="h2"
                 delay={0.14}
                 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-white"
               >
-                UN UNIVERSO DE POSIBILIDADES
+                {t.home.servicesHeading}
               </TextReveal>
             </div>
             <Link
               to="/servicios"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 hover:text-white whitespace-nowrap shrink-0 transition-colors"
             >
-              <span>VER TODOS LOS SERVICIOS</span>
+              <span>{t.home.servicesViewAll}</span>
               <ArrowRight className="w-4 h-4 text-[#C2363C]" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-            {servicesData.map((service) => (
+            {services.map((service) => (
               <ServiceCard key={service.id} service={service} theme="dark" />
             ))}
           </div>
@@ -152,7 +147,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
         <div className="absolute inset-0">
           <EditorialImage
             src={siteConfig.images.experiencesBanner}
-            alt="Degustación al atardecer en terraza frente a viñedos en terrazas"
+            alt={t.home.experiencesImgAlt}
             className="w-full h-full object-cover object-center"
           />
           <div
@@ -168,29 +163,28 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
               delay={0.05}
               className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#DF454C] mb-4"
             >
-              Experiencias sensoriales
+              {t.home.experiencesEyebrow}
             </TextReveal>
             <TextReveal
               as="h2"
               delay={0.12}
               className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.15] text-white mb-6"
             >
-              CADA COPA CUENTA UNA HISTORIA
+              {t.home.experiencesHeading}
             </TextReveal>
             <TextReveal
               as="p"
               delay={0.2}
               className="text-base sm:text-lg text-white/85 leading-relaxed text-justify mb-9"
             >
-              Explora nuevas sensaciones, descubre aromas, reconoce sabores y comprende la historia
-              que existe detrás de cada vino.
+              {t.home.experiencesBody}
             </TextReveal>
             <TextReveal delay={0.28} y={16}>
               <Link
                 to="/servicios#catas-y-experiencias"
                 className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
               >
-                <span>DESCUBRIR EXPERIENCIAS</span>
+                <span>{t.home.experiencesCta}</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </TextReveal>
@@ -207,7 +201,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <EditorialImage
                     src={mauricioSobreInicio}
-                    alt="Retrato oficial de Mauricio el Sibarita sosteniendo una copa de vino tinto entre barricas"
+                    alt={t.home.aboutImgAlt}
                     darkFallback={false}
                     className="w-full h-full object-cover object-top"
                   />
@@ -221,34 +215,28 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 delay={0.05}
                 className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-4"
               >
-                Sobre Mauricio
+                {t.home.aboutEyebrow}
               </TextReveal>
               <TextReveal
                 as="h2"
                 delay={0.12}
                 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.15] text-black mb-6"
               >
-                EL CONOCIMIENTO SE COMPARTE. LA PASIÓN SE TRANSMITE
+                {t.home.aboutHeading}
               </TextReveal>
               <TextReveal
                 delay={0.2}
                 className="space-y-4 text-base text-neutral-700 leading-relaxed text-justify mb-9 max-w-2xl"
               >
-                <p>
-                  Soy Mauricio Tamayo, conocido en el mundo del vino como Mauricio El Sibarita.
-                </p>
-                <p>
-                  Colombiano nacido en Medellín, Administrador de Empresas y Sommelier, con una
-                  trayectoria que comenzó en 2007 y que, desde entonces, se ha convertido en una
-                  apasionante aventura entre copas, viñedos, historias y culturas.
-                </p>
+                <p>{t.home.aboutP1}</p>
+                <p>{t.home.aboutP2}</p>
               </TextReveal>
               <TextReveal delay={0.28} y={16}>
                 <Link
                   to="/sobre-mi"
                   className="inline-flex items-center justify-center gap-3 min-h-[48px] px-8 py-3.5 rounded-lg bg-black hover:bg-[#C2363C] text-white text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap transition-colors duration-200"
                 >
-                  <span>CONOCE MI HISTORIA</span>
+                  <span>{t.home.aboutCta}</span>
                   <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </TextReveal>
@@ -259,7 +247,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
 
       {/* SECCIÓN: MIEMBRO DE ASOCIACIÓN */}
       <section
-        aria-label="Miembro de Asociación"
+        aria-label={t.home.associationSectionAria}
         className="bg-black text-white py-16 lg:py-20 border-b border-white/15"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -269,19 +257,19 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
             delay={0.06}
             className="font-sans text-[13px] sm:text-sm font-bold uppercase tracking-[0.24em] text-[#DF454C] mb-8"
           >
-            MIEMBRO DE ASOCIACIÓN
+            {t.home.associationHeading}
           </TextReveal>
           <TextReveal delay={0.14} y={14} className="flex justify-center">
             <a
               href="https://www.instagram.com/sommeliersdecolombia?cnvx=YmZvdm9jMGNrYWxm"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Visitar Instagram oficial de la Asociación Sommeliers de Colombia"
+              aria-label={t.home.associationLinkAria}
               className="inline-block transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DF454C]"
             >
               <img
                 src={logoAsociacion}
-                alt="Asociación Sommeliers de Colombia (ASC)"
+                alt={t.home.associationImgAlt}
                 className="w-40 sm:w-48 h-auto object-contain"
                 loading="lazy"
               />
@@ -303,21 +291,21 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
                 delay={0.05}
                 className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-3"
               >
-                Publicaciones recientes
+                {t.home.blogEyebrow}
               </TextReveal>
               <TextReveal
                 as="h2"
                 delay={0.14}
                 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-black"
               >
-                EL MUNDO DEL VINO, SIN SECRETOS
+                {t.home.blogHeading}
               </TextReveal>
             </div>
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:text-[#C2363C] whitespace-nowrap shrink-0 transition-colors"
             >
-              <span>IR AL BLOG</span>
+              <span>{t.home.blogCta}</span>
               <ArrowRight className="w-4 h-4 text-[#C2363C]" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
@@ -335,7 +323,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
         <div className="absolute inset-0">
           <EditorialImage
             src={siteConfig.images.ctaBanner}
-            alt="Barricas de roble en bodega tradicional de piedra"
+            alt={t.home.ctaImgAlt}
             className="w-full h-full object-cover object-center opacity-40"
           />
           <div
@@ -350,15 +338,14 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
             delay={0.08}
             className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.15] text-white mb-6 mx-auto max-w-3xl"
           >
-            ¿ESTÁS LISTO PARA DESCUBRIR EL MUNDO DEL VINO?
+            {t.home.ctaHeading}
           </TextReveal>
           <TextReveal
             as="p"
             delay={0.18}
             className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto mb-10"
           >
-            Conversemos sobre experiencias, formación, consultoría y nuevas oportunidades alrededor
-            de la cultura del vino.
+            {t.home.ctaBody}
           </TextReveal>
           {whatsappUrl ? (
             <a
@@ -367,7 +354,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 min-h-[48px] px-10 py-4 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.2em] whitespace-nowrap transition-colors duration-200"
             >
-              <span>HABLEMOS</span>
+              <span>{t.home.ctaButton}</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </a>
           ) : (
@@ -375,7 +362,7 @@ Desde Colombia para el mundo, una mirada latinoamericana para descubrir, compren
               to="/contacto"
               className="inline-flex items-center justify-center gap-3 min-h-[48px] px-10 py-4 rounded-lg bg-[#C2363C] hover:bg-[#A12A2F] text-white text-xs font-semibold uppercase tracking-[0.2em] whitespace-nowrap transition-colors duration-200"
             >
-              <span>HABLEMOS</span>
+              <span>{t.home.ctaButton}</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           )}

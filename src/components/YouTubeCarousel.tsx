@@ -6,6 +6,8 @@ import {
   youtubeVideosData,
   type YouTubeVideoItem,
 } from '../data/youtubeVideosData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedYouTubeVideos } from '../i18n/youtubeTranslations';
 import { TextReveal } from './TextReveal';
 
 function YouTubeThumbnail({ youtubeId, title }: { youtubeId: string; title: string }) {
@@ -42,6 +44,8 @@ interface YouTubeCarouselProps {
 }
 
 export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselProps) {
+  const { language, t } = useLanguage();
+  const localizedVideos = getLocalizedYouTubeVideos(language, videos);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
@@ -64,9 +68,9 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
     if (firstCard) {
       const cardStep = firstCard.offsetWidth + 24;
       const idx = Math.round(el.scrollLeft / cardStep);
-      setActiveIndex(Math.max(0, Math.min(videos.length - 1, idx)));
+      setActiveIndex(Math.max(0, Math.min(localizedVideos.length - 1, idx)));
     }
-  }, [videos.length]);
+  }, [localizedVideos.length]);
 
   useEffect(() => {
     updateScrollState();
@@ -85,14 +89,14 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
     });
   };
 
-  if (videos.length === 0) return null;
+  if (localizedVideos.length === 0) return null;
 
   const formattedCurrent = String(activeIndex + 1).padStart(2, '0');
-  const formattedTotal = String(videos.length).padStart(2, '0');
+  const formattedTotal = String(localizedVideos.length).padStart(2, '0');
 
   return (
     <section
-      aria-label="Videos del canal de YouTube"
+      aria-label={t.youtube.sectionAria}
       className="bg-white text-black py-20 lg:py-28 border-b border-neutral-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -104,14 +108,14 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
               delay={0.05}
               className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#C2363C] mb-3"
             >
-              Canal oficial de YouTube
+              {t.youtube.eyebrow}
             </TextReveal>
             <TextReveal
               as="h2"
               delay={0.12}
               className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-black"
             >
-              EL VINO EN PANTALLA
+              {t.youtube.heading}
             </TextReveal>
           </div>
 
@@ -122,16 +126,16 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-black hover:text-[#C2363C] whitespace-nowrap transition-colors"
             >
-              <span>VER CANAL EN YOUTUBE</span>
+              <span>{t.youtube.channelCta}</span>
               <ArrowRight className="w-4 h-4 text-[#C2363C]" strokeWidth={1.75} aria-hidden="true" />
             </a>
 
-            <div className="flex items-center gap-2" role="group" aria-label="Controles del carrusel">
+            <div className="flex items-center gap-2" role="group" aria-label={t.youtube.controlsAria}>
               <button
                 type="button"
                 onClick={() => scrollByDirection('prev')}
                 disabled={!canScrollPrev}
-                aria-label="Videos anteriores"
+                aria-label={t.youtube.prevAria}
                 className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-neutral-300 text-black hover:border-black hover:bg-black hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-black disabled:hover:border-neutral-300 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -140,7 +144,7 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
                 type="button"
                 onClick={() => scrollByDirection('next')}
                 disabled={!canScrollNext}
-                aria-label="Siguientes videos"
+                aria-label={t.youtube.nextAria}
                 className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-neutral-300 text-black hover:border-black hover:bg-black hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-black disabled:hover:border-neutral-300 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -155,13 +159,13 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
           onScroll={updateScrollState}
           className="flex gap-6 lg:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {videos.map((video, index) => (
+          {localizedVideos.map((video, index) => (
             <a
               key={video.id}
               href={video.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Ver video completo en YouTube: ${video.title}`}
+              aria-label={`${t.youtube.watchAriaPrefix} ${video.title}`}
               className="group snap-start shrink-0 w-[85%] sm:w-[68%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-19px)] flex flex-col border border-neutral-200 hover:border-[#C2363C] bg-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C2363C]"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-black">
@@ -184,7 +188,7 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
                 <div>
                   <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2363C] tabular-nums mb-2">
                     {video.category === 'Canción'
-                      ? `${String(index + 1).padStart(2, '0')} · Canción`
+                      ? `${String(index + 1).padStart(2, '0')} · ${t.youtube.songCategoryLabel}`
                       : String(index + 1).padStart(2, '0')}
                   </p>
                   <h3 className="font-serif text-xl sm:text-2xl font-medium leading-snug text-black group-hover:text-[#C2363C] transition-colors line-clamp-3 mb-5">
@@ -193,7 +197,7 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
                 </div>
 
                 <div className="pt-4 border-t border-neutral-100 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-black group-hover:text-[#C2363C] transition-colors">
-                  <span>VER EN YOUTUBE</span>
+                  <span>{t.youtube.watchCta}</span>
                   <ArrowRight
                     className="w-4 h-4 text-[#C2363C] transition-transform duration-200 group-hover:translate-x-1"
                     strokeWidth={1.75}
@@ -214,7 +218,7 @@ export function YouTubeCarousel({ videos = youtubeVideosData }: YouTubeCarouselP
             />
           </div>
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600 tabular-nums shrink-0">
-            <span className="text-black">{formattedCurrent}</span> / {formattedTotal} videos
+            <span className="text-black">{formattedCurrent}</span> / {formattedTotal} {t.youtube.videosLabel}
           </p>
         </div>
       </div>

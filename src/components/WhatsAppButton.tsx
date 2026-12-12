@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
+import { buildWhatsAppUrl } from '../config/siteConfig';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface WhatsAppButtonProps {
   message?: string;
@@ -13,11 +14,13 @@ interface WhatsAppButtonProps {
 export function WhatsAppButton({
   message,
   serviceSlug,
-  label = 'CONSULTAR POR WHATSAPP',
+  label,
   variant = 'outline-light',
   className = '',
 }: WhatsAppButtonProps) {
-  const whatsappUrl = buildWhatsAppUrl(message);
+  const { t } = useLanguage();
+  const resolvedLabel = label || t.whatsapp.defaultButtonLabel;
+  const whatsappUrl = buildWhatsAppUrl(message || t.brand.defaultWhatsAppMessage);
 
   const variantClasses = {
     primary: 'bg-[#C2363C] hover:bg-[#A12A2F] text-white border border-[#C2363C]',
@@ -38,7 +41,7 @@ export function WhatsAppButton({
         className={baseClass}
       >
         <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-        <span>{label}</span>
+        <span>{resolvedLabel}</span>
       </a>
     );
   }
@@ -49,11 +52,11 @@ export function WhatsAppButton({
   return (
     <Link
       to={contactTarget}
-      title={siteConfig.contact.whatsappDisplayPlaceholder}
+      title={t.brand.whatsappDisplayPlaceholder}
       className={baseClass}
     >
       <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span>{label}</span>
+      <span>{resolvedLabel}</span>
     </Link>
   );
 }
