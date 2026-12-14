@@ -6,7 +6,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { EditorialImage } from '../components/EditorialImage';
 import { TextReveal } from '../components/TextReveal';
 import mauricioPortraitOfficial from '../assets/images/mauricio_sobre_inicio.jpg';
-import reconocimientoVinoinfluencers from '../assets/images/reconocimiento_vinoinfluencers.jpg';
+import reconocimientoVinoinfluencers from '../assets/images/reconocimiento_vinoinfluencers_v2.jpg';
 
 export function AboutPage() {
   const { t } = useLanguage();
